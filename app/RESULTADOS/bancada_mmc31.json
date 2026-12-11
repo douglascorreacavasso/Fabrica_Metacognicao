@@ -1,0 +1,54 @@
+{
+  "ciclos_solicitados": 100000,
+  "ciclos_concluidos": 100000,
+  "perfis": 21,
+  "execucoes_aprovadas": 2100000,
+  "por_perfil": {
+    "math_agent": 100000,
+    "logic_agent": 100000,
+    "govern_agent": 100000,
+    "planning_agent": 100000,
+    "pattern_agent": 100000,
+    "learning_agent": 100000,
+    "graph_agent": 100000,
+    "mix_agent": 100000,
+    "recipe_budget": 100000,
+    "recipe": 100000,
+    "temporal": 100000,
+    "memory": 100000,
+    "identity": 100000,
+    "batch": 100000,
+    "interval": 100000,
+    "retrieval": 100000,
+    "provenance": 100000,
+    "causal": 100000,
+    "synthesis": 100000,
+    "typed_edge": 100000,
+    "pagination": 100000
+  },
+  "falhas": [],
+  "particoes": [
+    {
+      "offset": 0,
+      "ciclos_concluidos": 25000,
+      "segundos": 80.363
+    },
+    {
+      "offset": 25000,
+      "ciclos_concluidos": 25000,
+      "segundos": 79.669
+    },
+    {
+      "offset": 50000,
+      "ciclos_concluidos": 25000,
+      "segundos": 80.248
+    },
+    {
+      "offset": 75000,
+      "ciclos_concluidos": 25000,
+      "segundos": 81.518
+    }
+  ],
+  "seed": 311211,
+  "metodo": "4 partições independentes de 25000, perfis determinísticos, sem LLMs; correções manuais antes da rodada; não são 100000 reescritas"
+}

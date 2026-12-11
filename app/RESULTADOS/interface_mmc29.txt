@@ -1,0 +1,1 @@
+GUI: inicialização, seleção, análise em thread, tabela e hipóteses OK (Xvfb Linux). Windows/macOS não testados.

@@ -1,0 +1,11 @@
+{"tarefas": "1-1000", "meta": 882, "sozinho": 866, "s_meta": 319.8, "s_sozinho": 173.0}
+{"tarefas": "1001-2000", "meta": 888, "sozinho": 881, "s_meta": 345.1, "s_sozinho": 195.5}
+{"tarefas": "2001-3000", "meta": 847, "sozinho": 828, "s_meta": 386.0, "s_sozinho": 200.6}
+{"tarefas": "3001-4000", "meta": 871, "sozinho": 853, "s_meta": 375.9, "s_sozinho": 202.1}
+{"tarefas": "4001-5000", "meta": 851, "sozinho": 836, "s_meta": 310.8, "s_sozinho": 179.5}
+{"tarefas": "5001-6000", "meta": 848, "sozinho": 855, "s_meta": 338.2, "s_sozinho": 186.0}
+{"tarefas": "6001-7000", "meta": 845, "sozinho": 867, "s_meta": 344.1, "s_sozinho": 187.5}
+{"tarefas": "7001-8000", "meta": 873, "sozinho": 897, "s_meta": 301.9, "s_sozinho": 179.7}
+{"tarefas": "8001-9000", "meta": 831, "sozinho": 856, "s_meta": 377.4, "s_sozinho": 195.1}
+{"tarefas": "9001-10000", "meta": 817, "sozinho": 838, "s_meta": 503.4, "s_sozinho": 248.5}
+{"tarefas": 10000, "acertos_meta": 8553, "meta_disse_nao_sei": 218, "meta_acerto_quando_afirma": 0.8744, "acertos_sozinho": 8577, "segundos_meta": 3602.8, "segundos_sozinho": 1947.5, "metacognicao": {"contagem": {"tarefas": 10000, "transferencias": 3305, "buscas": 7619, "nao_sei": 218}, "calibracao": {"n": 5000, "brier": 0.116, "confirmadas": 0.752}, "melhor_estrategia": {"mfo": {"tol_abs": 0.05, "max_nos": 7}, "mre": {"custo_literal": 0.6, "max_termos": 3}, "mrc": {"max_passos": 4}}, "bracos": {"mfo": [{"config": {"tol_abs": 0.05, "max_nos": 7}, "n": 3047, "media": 0.8139}, {"config": {"tol_abs": 0.5, "max_nos": 7}, "n": 676, "media": 0.3633}, {"config": {"tol_abs": 0.05, "max_nos": 5}, "n": 695, "media": 0.3804}, {"config": {"tol_abs": 1.0, "max_nos": 5}, "n": 695, "media": 0.4049}], "mre": [{"config": {"custo_literal": 0.6, "max_termos": 3}, "n": 2831, "media": 0.9071}, {"config": {"custo_literal": 0.35, "max_termos": 3}, "n": 528, "media": 0.7652}, {"config": {"custo_literal": 0.9, "max_termos": 2}, "n": 570, "media": 0.7388}, {"config": {"custo_literal": 0.6, "max_termos": 2}, "n": 440, "media": 0.7155}], "mrc": [{"config": {"max_passos": 4}, "n": 1747, "media": 0.5232}, {"config": {"max_passos": 3}, "n": 1224, "media": 0.3195}, {"config": {"max_passos": 2}, "n": 1215, "media": 0.2804}]}, "biblioteca": {"mfo": 734, "mre": 519, "mrc": 117}}}

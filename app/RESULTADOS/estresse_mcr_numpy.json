@@ -1,0 +1,116 @@
+{
+ "programa": "mcr",
+ "casos": 10000,
+ "acertos": 9761,
+ "taxa": 0.9761,
+ "segundos": 112.8,
+ "s_por_caso_media": 0.0472,
+ "por_tipo": {
+  "0": "1399/1453",
+  "1": "1379/1423",
+  "2": "1285/1424",
+  "3": "1396/1397",
+  "4": "1398/1399",
+  "5": "1426/1426",
+  "6": "1478/1478"
+ },
+ "por_ruido": {
+  "-": "9761/10000"
+ },
+ "antigo_acertos": 8567,
+ "antigo_precisao": 0.9803,
+ "antigo_recall": 0.7521,
+ "novo_precisao": 0.9995,
+ "novo_recall": 0.9612,
+ "falhas_exemplo": [
+  {
+   "ok": false,
+   "ok_antigo": false,
+   "tipo": 0,
+   "esperado": true,
+   "periodo": 24,
+   "det_novo": true,
+   "det_antigo": false,
+   "s": 0.02504069998394698,
+   "s_antigo": 0.004806699929758906
+  },
+  {
+   "ok": false,
+   "ok_antigo": false,
+   "tipo": 2,
+   "esperado": true,
+   "periodo": 20,
+   "det_novo": false,
+   "det_antigo": false,
+   "s": 0.06198859994765371,
+   "s_antigo": 0.007605500053614378
+  },
+  {
+   "ok": false,
+   "ok_antigo": false,
+   "tipo": 2,
+   "esperado": true,
+   "periodo": 15,
+   "det_novo": false,
+   "det_antigo": false,
+   "s": 0.055747500038705766,
+   "s_antigo": 0.004130000015720725
+  },
+  {
+   "ok": false,
+   "ok_antigo": false,
+   "tipo": 2,
+   "esperado": true,
+   "periodo": 24,
+   "det_novo": false,
+   "det_antigo": false,
+   "s": 0.03655299998354167,
+   "s_antigo": 0.0030776000348851085
+  },
+  {
+   "ok": false,
+   "ok_antigo": false,
+   "tipo": 2,
+   "esperado": true,
+   "periodo": 22,
+   "det_novo": false,
+   "det_antigo": false,
+   "s": 0.07181969995144755,
+   "s_antigo": 0.007636200054548681
+  },
+  {
+   "ok": false,
+   "ok_antigo": false,
+   "tipo": 1,
+   "esperado": true,
+   "periodo": 18,
+   "det_novo": true,
+   "det_antigo": false,
+   "s": 0.016140799969434738,
+   "s_antigo": 0.0027111999224871397
+  },
+  {
+   "ok": false,
+   "ok_antigo": false,
+   "tipo": 0,
+   "esperado": true,
+   "periodo": 22,
+   "det_novo": false,
+   "det_antigo": false,
+   "s": 0.028633999987505376,
+   "s_antigo": 0.002963299979455769
+  },
+  {
+   "ok": false,
+   "ok_antigo": false,
+   "tipo": 0,
+   "esperado": true,
+   "periodo": 20,
+   "det_novo": false,
+   "det_antigo": false,
+   "s": 0.04290140001103282,
+   "s_antigo": 0.0034030000679194927
+  }
+ ],
+ "backend": "numpy"
+}

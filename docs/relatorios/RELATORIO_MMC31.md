@@ -1,0 +1,6 @@
+# MMC31 — relatório de revisão
+- 100.000 ciclos, 21 perfis, 2.100.000 execuções aprovadas, zero falhas na rodada final. Quatro faixas disjuntas de 25.000. Relatório consolidado em PROGRAMA/RESULTADOS/bancada_mmc31.json; relatórios por partição e seed preservados.
+- 43 testes unitários e de integração aprovados (35 anteriores + 8 novos); compilação Python e interface Linux/Xvfb aprovadas, inclusive análise e busca em GUI e botões em largura mínima.
+- Correções encontradas por inspeção: arestas JSON com tipos inconsistentes, empate de graus não determinístico, conexão SQLite de leitura não fechada explicitamente, amostragem de áudio sem teto de valores. As correções precederam a rodada; os testes não descobriram novas falhas na rodada final. Sem alegação de 100 mil reparos ou agentes de IA independentes.
+- Pesquisa: 13 referências, com implementações próprias seletivas e limites em PESQUISA_MMC31.md.
+- A camada 31 adiciona recuperação lexical, paginação, ligações explícitas e DAG declarado; não é compreensão semântica multimodal, descoberta de causalidade, nem execução de receitas complexas. Não há benchmark histórico integral reexecutado, integração real com Nerael, homologação Windows/macOS/CUDA, nem atualização GitHub. As fontes textuais agora são armazenadas em amostra local: proteger a base de memória.

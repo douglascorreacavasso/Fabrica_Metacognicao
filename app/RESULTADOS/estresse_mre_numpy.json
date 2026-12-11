@@ -1,0 +1,103 @@
+{
+ "programa": "mre",
+ "casos": 10000,
+ "acertos": 8244,
+ "taxa": 0.8244,
+ "segundos": 104.4,
+ "s_por_caso_media": 0.0494,
+ "por_termos": {
+  "1": "3090/3309",
+  "2": "2853/3363",
+  "3": "2301/3328"
+ },
+ "por_ruido": {
+  "0": "3616/3969",
+  "0.03": "1739/2001",
+  "0.06": "1658/2094",
+  "0.1": "1231/1936"
+ },
+ "exatos": 8215,
+ "falhas_exemplo": [
+  {
+   "ok": false,
+   "exato": false,
+   "acc_novos": 0.9075,
+   "ruido": 0.1,
+   "termos": 3,
+   "s": 0.0638905999949202,
+   "achou": "SE (a0 E a3) OU (a1 E NÃO a3) OU a6 ENTÃO sim",
+   "estado": "validado_holdout"
+  },
+  {
+   "ok": false,
+   "exato": false,
+   "acc_novos": 0.9075,
+   "ruido": 0.03,
+   "termos": 2,
+   "s": 0.09565529995597899,
+   "achou": "SE (NÃO a1 E a5) OU (a2 E NÃO a4) OU (a4 E a5 E NÃO a6) ENTÃO sim",
+   "estado": "validado_holdout"
+  },
+  {
+   "ok": false,
+   "exato": false,
+   "acc_novos": 0.94,
+   "ruido": 0.06,
+   "termos": 2,
+   "s": 0.04857300000730902,
+   "achou": "SE NÃO a1 OU (a2 E NÃO a6) OU (NÃO a5 E NÃO a6) ENTÃO sim",
+   "estado": "validado_holdout"
+  },
+  {
+   "ok": false,
+   "exato": false,
+   "acc_novos": 0.97,
+   "ruido": 0.1,
+   "termos": 3,
+   "s": 0.084423299995251,
+   "achou": "SE (a0 E a1) OU (a1 E a4 E NÃO a6) OU a3 ENTÃO sim",
+   "estado": "candidato"
+  },
+  {
+   "ok": false,
+   "exato": false,
+   "acc_novos": 0.9775,
+   "ruido": 0.06,
+   "termos": 3,
+   "s": 0.06920830009039491,
+   "achou": "SE (a0 E a1) OU (a3 E NÃO a5) OU (NÃO a4 E a5) ENTÃO sim",
+   "estado": "candidato"
+  },
+  {
+   "ok": false,
+   "exato": false,
+   "acc_novos": 0.88,
+   "ruido": 0.06,
+   "termos": 3,
+   "s": 0.043106599943712354,
+   "achou": "SE (a0 E NÃO a1 E a2) OU (a1 E NÃO a4) OU (a1 E a5) ENTÃO sim",
+   "estado": "validado_holdout"
+  },
+  {
+   "ok": false,
+   "exato": false,
+   "acc_novos": 0.8775,
+   "ruido": 0.1,
+   "termos": 1,
+   "s": 0.09851709997747093,
+   "achou": "SE (a1 E NÃO a5 E NÃO a6) OU (NÃO a2 E NÃO a4 E NÃO a7) ENTÃO sim",
+   "estado": "candidato"
+  },
+  {
+   "ok": false,
+   "exato": false,
+   "acc_novos": 0.885,
+   "ruido": 0.1,
+   "termos": 1,
+   "s": 0.07935659994836897,
+   "achou": "SE (a0 E a1 E a7) OU (NÃO a3 E NÃO a7) ENTÃO sim",
+   "estado": "validado_holdout"
+  }
+ ],
+ "backend": "numpy"
+}

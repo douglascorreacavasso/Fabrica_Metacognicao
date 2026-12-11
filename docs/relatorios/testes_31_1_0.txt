@@ -1,0 +1,63 @@
+test_conflicting (test_mmc29.Integration.test_conflicting) ... ok
+test_damaged (test_mmc29.Integration.test_damaged) ... ok
+test_feedback_persistent (test_mmc29.Integration.test_feedback_persistent) ... ok
+test_independent_promotion (test_mmc29.Integration.test_independent_promotion) ... ok
+test_library_no_shortcut (test_mmc29.Integration.test_library_no_shortcut) ... ok
+test_multimodal (test_mmc29.Integration.test_multimodal) ... ok
+test_no_trivial_rule (test_mmc29.Integration.test_no_trivial_rule) ... ok
+test_unsupported (test_mmc29.Integration.test_unsupported) ... ok
+test_batch_order (test_mmc30.Evolution.test_batch_order) ... ok
+test_graph_types (test_mmc30.Evolution.test_graph_types) ... ok
+test_no_truth_promotion (test_mmc30.Evolution.test_no_truth_promotion) ... ok
+test_persistent_migration (test_mmc30.Evolution.test_persistent_migration) ... ok
+test_recipe_constraint (test_mmc30.Evolution.test_recipe_constraint) ... ok
+test_causal_bounds (test_mmc31.MMC31.test_causal_bounds) ... ok
+test_index_reopen (test_mmc31.MMC31.test_index_reopen) ... ok
+test_injection_is_data (test_mmc31.MMC31.test_injection_is_data) ... ok
+test_multimodal_index (test_mmc31.MMC31.test_multimodal_index) ... ok
+test_pagination (test_mmc31.MMC31.test_pagination) ... ok
+test_planning (test_mmc31.MMC31.test_planning) ... ok
+test_source_links (test_mmc31.MMC31.test_source_links) ... ok
+test_typed_edges (test_mmc31.MMC31.test_typed_edges) ... ok
+test_periodo_com_passeio_aleatorio (test_motores_v28_1.TestMCR31.test_periodo_com_passeio_aleatorio) ... ok
+test_ruido_nao_e_periodo (test_motores_v28_1.TestMCR31.test_ruido_nao_e_periodo) ... ok
+test_celsius_com_erro_do_modelo (test_motores_v28_1.TestMFO.test_celsius_com_erro_do_modelo) ... ok
+test_divisao_zero (test_motores_v28_1.TestMFO.test_divisao_zero) ... ok
+test_nao_comutatividade (test_motores_v28_1.TestMFO.test_nao_comutatividade) ... ok
+test_poucos_exemplos (test_motores_v28_1.TestMFO.test_poucos_exemplos) ... ok
+test_racional_por_enumeracao (test_motores_v28_1.TestMFO.test_racional_por_enumeracao) ... /mnt/data/mmc_beta/Fabrica_Metacognicao_MMC31_1/app/mfo.py:41: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f2a1bf2f6a0>
+  if self.op not in arity or len(self.args) != arity[self.op] or any(not isinstance(a, Expr) for a in self.args):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/mmc_beta/Fabrica_Metacognicao_MMC31_1/app/mfo.py:41: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f2a1bf2f4c0>
+  if self.op not in arity or len(self.args) != arity[self.op] or any(not isinstance(a, Expr) for a in self.args):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/mmc_beta/Fabrica_Metacognicao_MMC31_1/app/mfo.py:41: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f2a198046d0>
+  if self.op not in arity or len(self.args) != arity[self.op] or any(not isinstance(a, Expr) for a in self.args):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/mmc_beta/Fabrica_Metacognicao_MMC31_1/app/mfo.py:41: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f2a198045e0>
+  if self.op not in arity or len(self.args) != arity[self.op] or any(not isinstance(a, Expr) for a in self.args):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_sintese_linear (test_motores_v28_1.TestMFO.test_sintese_linear) ... ok
+test_custo_negativo (test_motores_v28_1.TestMRC.test_custo_negativo) ... ok
+test_limite_expansoes (test_motores_v28_1.TestMRC.test_limite_expansoes) ... ok
+test_meta_inatingivel (test_motores_v28_1.TestMRC.test_meta_inatingivel) ... ok
+test_meta_ja_satisfeita (test_motores_v28_1.TestMRC.test_meta_ja_satisfeita) ... ok
+test_plano_custo_minimo (test_motores_v28_1.TestMRC.test_plano_custo_minimo) ... ok
+test_precondicao_ausente (test_motores_v28_1.TestMRC.test_precondicao_ausente) ... ok
+test_sintese_receita (test_motores_v28_1.TestMRC.test_sintese_receita) ... ok
+test_conflito (test_motores_v28_1.TestMRE.test_conflito) ... ok
+test_conteudo_adulterado_perde_autorizacao (test_motores_v28_1.TestMRE.test_conteudo_adulterado_perde_autorizacao) ... ok
+test_dado_ausente_nao_e_falso (test_motores_v28_1.TestMRE.test_dado_ausente_nao_e_falso) ... ok
+test_inducao_bissexto_com_excecao (test_motores_v28_1.TestMRE.test_inducao_bissexto_com_excecao) ... ok
+test_nao_aprova_candidato (test_motores_v28_1.TestMRE.test_nao_aprova_candidato) ... ok
+test_prioridade_seguranca (test_motores_v28_1.TestMRE.test_prioridade_seguranca) ... ok
+test_regra_aplicavel (test_motores_v28_1.TestMRE.test_regra_aplicavel) ... ok
+test_all_scenarios (test_tutorial.TutorialTests.test_all_scenarios) ... ok
+test_detection_not_hardcoded (test_tutorial.TutorialTests.test_detection_not_hardcoded) ... ok
+test_unknown (test_tutorial.TutorialTests.test_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 0.572s
+
+OK

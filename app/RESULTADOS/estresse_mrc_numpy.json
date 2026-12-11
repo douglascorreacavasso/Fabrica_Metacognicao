@@ -1,0 +1,139 @@
+{
+ "programa": "mrc",
+ "casos": 10000,
+ "acertos": 9752,
+ "taxa": 0.9752,
+ "segundos": 7.1,
+ "s_por_caso_media": 0.0026,
+ "por_tam": {
+  "1": "3178/3264",
+  "2": "3282/3357",
+  "3": "3292/3379"
+ },
+ "por_ruido": {
+  "0": "5060/5061",
+  "0.05": "2469/2514",
+  "0.1": "2223/2425"
+ },
+ "falhas_exemplo": [
+  {
+   "ok": false,
+   "ruido": 0.1,
+   "tam": 2,
+   "verdade": [
+    "minusculas",
+    "duplicar"
+   ],
+   "achou": [
+    "duplicar"
+   ],
+   "estado": "rejeitado",
+   "s": 0.006918600061908364
+  },
+  {
+   "ok": false,
+   "ruido": 0.1,
+   "tam": 3,
+   "verdade": [
+    "sem_vogais",
+    "inverter",
+    "capitalizar"
+   ],
+   "achou": [
+    "inverter",
+    "sem_vogais",
+    "capitalizar"
+   ],
+   "estado": "rejeitado",
+   "s": 0.006778300041332841
+  },
+  {
+   "ok": false,
+   "ruido": 0.1,
+   "tam": 3,
+   "verdade": [
+    "duplicar",
+    "minusculas",
+    "capitalizar"
+   ],
+   "achou": [
+    "duplicar",
+    "capitalizar"
+   ],
+   "estado": "rejeitado",
+   "s": 0.008503600023686886
+  },
+  {
+   "ok": false,
+   "ruido": 0.1,
+   "tam": 3,
+   "verdade": [
+    "sem_ultima",
+    "sem_vogais",
+    "tres_primeiras"
+   ],
+   "achou": [
+    "sem_vogais"
+   ],
+   "estado": "candidato",
+   "s": 0.008340599946677685
+  },
+  {
+   "ok": false,
+   "ruido": 0.1,
+   "tam": 2,
+   "verdade": [
+    "sem_ultima",
+    "maiusculas"
+   ],
+   "achou": [
+    "maiusculas",
+    "sem_ultima"
+   ],
+   "estado": "rejeitado",
+   "s": 0.006966400076635182
+  },
+  {
+   "ok": false,
+   "ruido": 0.1,
+   "tam": 2,
+   "verdade": [
+    "sem_vogais",
+    "inverter"
+   ],
+   "achou": [
+    "inverter",
+    "sem_vogais"
+   ],
+   "estado": "rejeitado",
+   "s": 0.01048689999151975
+  },
+  {
+   "ok": false,
+   "ruido": 0.1,
+   "tam": 2,
+   "verdade": [
+    "inverter",
+    "primeira_ultima"
+   ],
+   "achou": [
+    "inverter",
+    "primeira_ultima"
+   ],
+   "estado": "rejeitado",
+   "s": 0.007883100071921945
+  },
+  {
+   "ok": false,
+   "ruido": 0.1,
+   "tam": 1,
+   "verdade": [
+    "minusculas"
+   ],
+   "achou": [],
+   "estado": "rejeitado",
+   "s": 0.0070056000258773565
+  }
+ ],
+ "backend": "numpy"
+}

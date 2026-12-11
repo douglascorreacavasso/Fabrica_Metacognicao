@@ -1,0 +1,4 @@
+{"tarefas": 600, "formulas": "a*x+b e a*x^2+b, a inteiro de -9 a 9 ou 9/5 ou 3/2, b de -30 a 30; 20 pontos de treino + 10 de validação; conferida em 40 pontos inéditos",
+ "sem_ruido_300": {"V28.1_outra_ia": 92, "V28.2_claude": 300},
+ "com_10_por_cento_de_respostas_erradas_300": {"V28.1_outra_ia": 2, "V28.2_claude": 291},
+ "nota": "V28.1 exige igualdade exata em todo ponto e só tem constantes -1..3 (dei a ela -1,0,1,2,3,5,7,9,30 e 50 mil expansões); um erro do modelo derruba a fórmula inteira."}

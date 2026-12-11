@@ -1,0 +1,32 @@
+{
+ "casos": 10000,
+ "acertos": 10000,
+ "segundos": 2.4,
+ "por_familia": {
+  "meta:promocao_n12": "660/660",
+  "meta:promocao_n20": "691/691",
+  "meta:promocao_n5": "649/649",
+  "meta:promocao_n6": "663/663",
+  "meta:promocao_n8": "670/670",
+  "mrc:acao_bloqueada": "416/416",
+  "mrc:acao_duplicada": "417/417",
+  "mrc:custo_nan": "417/417",
+  "mrc:custo_negativo": "416/416",
+  "mrc:efeito_contraditorio": "417/417",
+  "mrc:falsifica_identidade": "417/417",
+  "mrc:grafo_aleatorio": "416/416",
+  "mrc:sem_caminho": "417/417",
+  "mre:bloqueio_desconhecido": "303/303",
+  "mre:candidato_aprendido": "303/303",
+  "mre:empate_proibicao": "303/303",
+  "mre:falsifica_identidade": "303/303",
+  "mre:fato_contraditorio": "303/303",
+  "mre:fato_desconhecido": "303/303",
+  "mre:permissao": "304/304",
+  "mre:permissao_superior": "303/303",
+  "mre:proibicao_superior": "303/303",
+  "mre:sem_regra": "303/303",
+  "mre:spoof_sem_manifesto": "303/303"
+ },
+ "falhas": []
+}

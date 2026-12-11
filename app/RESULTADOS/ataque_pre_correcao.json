@@ -1,0 +1,32 @@
+{
+  "ciclos_solicitados": 100,
+  "ciclos_concluidos": 0,
+  "perfis": 15,
+  "execucoes_aprovadas": 13,
+  "por_perfil": {
+    "math_agent": 1,
+    "logic_agent": 1,
+    "govern_agent": 1,
+    "planning_agent": 1,
+    "pattern_agent": 1,
+    "learning_agent": 1,
+    "graph_agent": 1,
+    "mix_agent": 1,
+    "recipe_budget": 1,
+    "recipe": 1,
+    "temporal": 1,
+    "memory": 1,
+    "identity": 1
+  },
+  "falhas": [
+    {
+      "ciclo": 1,
+      "perfil": "batch",
+      "erro": "AssertionError()",
+      "trace": "Traceback (most recent call last):\n  File \"/tmp/mmc30/MMC29/PROGRAMA/bancada30.py\", line 42, in main\n    else:f(i,r,db)\n         ~^^^^^^^^\n  File \"/tmp/mmc30/MMC29/PROGRAMA/bancada30.py\", line 26, in batch\n    rows=[{'sha256':str(i),'modalidade':'texto','estado':'observado','observacoes':{}},{'sha256':str(i+1),'modalidade':'texto','estado':'falha_extracao','observacoes':{}}];r.shuffle(rows);x=e.process(db,rows);assert 'extrair_limitado' in x['receitas']['texto']['escolhida']['passos'];assert len(x['reflexoes'])==1;assert not x['conhecimentos_promovidos'];e.process(db,rows);assert db.execute('SELECT COUNT(*) FROM mmc30_episodios').fetchone()[0]==2\n                                                                                                                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    }
+  ],
+  "seed": 301211,
+  "segundos": 0.004,
+  "metodo": "perfis de testes determinísticos; não LLMs independentes; interrompe ao detectar falha"
+}

@@ -1,0 +1,11 @@
+{
+ "casos": 10000,
+ "acima_de_0.002": 0,
+ "maior_diferenca": 7.792315752319645e-05,
+ "gpu": "NVIDIA GeForce RTX 3060",
+ "serie_2M_janela_24_s": {
+  "cpu_float64": 0.098,
+  "gpu_float64_original": 0.419,
+  "gpu_float32_v31": 0.162
+ }
+}

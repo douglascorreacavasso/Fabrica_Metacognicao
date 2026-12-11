@@ -1,0 +1,1 @@
+GUI Linux/Xvfb: análise, busca e botões em largura mínima aprovados; Windows não homologado.

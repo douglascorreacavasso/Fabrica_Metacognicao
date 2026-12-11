@@ -1,0 +1,27 @@
+{
+  "ciclos_solicitados": 50000,
+  "ciclos_concluidos": 50000,
+  "perfis": 15,
+  "execucoes_aprovadas": 750000,
+  "por_perfil": {
+    "math_agent": 50000,
+    "logic_agent": 50000,
+    "govern_agent": 50000,
+    "planning_agent": 50000,
+    "pattern_agent": 50000,
+    "learning_agent": 50000,
+    "graph_agent": 50000,
+    "mix_agent": 50000,
+    "recipe_budget": 50000,
+    "recipe": 50000,
+    "temporal": 50000,
+    "memory": 50000,
+    "identity": 50000,
+    "batch": 50000,
+    "interval": 50000
+  },
+  "falhas": [],
+  "seed": 301211,
+  "segundos": 75.506,
+  "metodo": "perfis de testes determinísticos; não LLMs independentes; interrompe ao detectar falha"
+}

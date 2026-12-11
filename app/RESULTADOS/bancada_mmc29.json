@@ -1,0 +1,21 @@
+{
+  "ciclos_solicitados": 10000,
+  "ciclos_concluidos": 10000,
+  "perfis": 9,
+  "assertivas_por_perfil_concluido": {
+    "math_agent": 10000,
+    "logic_agent": 10000,
+    "govern_agent": 10000,
+    "planning_agent": 10000,
+    "pattern_agent": 10000,
+    "learning_agent": 10000,
+    "graph_agent": 10000,
+    "mix_agent": 10000,
+    "recipe_budget": 10000
+  },
+  "execucoes_perfil_aprovadas": 90000,
+  "falhas": [],
+  "segundos": 6.272,
+  "metodo": "geradores determinísticos de casos; correções manuais entre execuções; não são 9 LLMs",
+  "limite": "não demonstra ausência universal de defeitos"
+}
