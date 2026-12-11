@@ -1,0 +1,3 @@
+# Regras de desenvolvimento MMC
+
+Leia e cumpra integralmente [o protocolo do autor](documentos/PROTOCOLO_UNIVERSAL.md). Preserve a versão existente, dados e funcionalidades. Antes de editar, confira o HEAD e os logs reais de CI. Use o modo de trabalho como tela inicial, com Como funciona e Modo aula opcionais. Não publique instaladores, nem declare homologação, sem evidências nativas e integridade do pacote exato. Nunca substitua instaladores por scripts de desenvolvimento. Registre resultados e limitações em documentos/HOMOLOGACAO.md; mantenha CHANGELOG.md consolidado. Não atribua licença aberta sem autorização do autor. Português do Brasil padrão, inglês obrigatório; não confunda tradução parcial com completa.
