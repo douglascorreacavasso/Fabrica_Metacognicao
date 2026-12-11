@@ -35,10 +35,12 @@ try {
     if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
     New-Item -ItemType Directory -Force $stage | Out-Null
     $iscc = Find-Inno
-    if (-not $iscc -and $OfferInno -and (Get-Command winget.exe -ErrorAction SilentlyContinue)) {
+    if (-not $iscc -and $OfferInno) {
+        if (Get-Command winget.exe -ErrorAction SilentlyContinue) {
         & winget.exe install --id JRSoftware.InnoSetup --exact --source winget --silent --accept-package-agreements --accept-source-agreements
         Write-Host "Inno Setup WinGet exit: $LASTEXITCODE; checking installation."
         $iscc = Find-Inno
+        }
         if (-not $iscc -and (Get-Command choco.exe -ErrorAction SilentlyContinue)) {
             & choco.exe install innosetup -y --no-progress | Out-Host
             $iscc = Find-Inno
@@ -48,7 +50,7 @@ try {
     $python = New-MmcEnvironment (Join-Path $Root '.venv-build') -Build
     & $python -m unittest discover -s app -v
     Assert-Exit 'Unit tests'
-    & $python -m PyInstaller --noconfirm --clean --windowed --name MMC --paths app --icon assets/mmc.ico --add-data 'assets;assets' --version-file packaging/windows-version.txt --collect-all soundfile --collect-all _soundfile_data --collect-all cv2 app/launcher.py
+    & $python -m PyInstaller --noconfirm --clean --windowed --name MMC --paths app --icon assets/mmc.ico --add-data 'assets;assets' --version-file packaging/windows-version.txt --collect-all soundfile --collect-all _soundfile_data --collect-all cv2 --hidden-import PIL._tkinter_finder --hidden-import PIL._imagingtk app/launcher.py
     Assert-Exit 'PyInstaller'
     Test-MmcExe (Join-Path $Root 'dist\MMC\MMC.exe') (Join-Path $stage 'smoke-windows.json')
     # Local build: isolated identity and shortcuts, never touch real MMC installation.
