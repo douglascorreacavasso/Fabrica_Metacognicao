@@ -12,9 +12,6 @@ import numpy as np
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 sys.path.insert(0, str(AQUI.parent / 'original_mcr' / 'MCR_META_V3_FUNCIONAL'))
-import torch  # noqa: E402
-from mcrmeta.accelerator import Accelerator  # noqa: E402
-import mcr_melhorias as MM  # noqa: E402
 
 
 def vram_livre_gb():
@@ -23,11 +20,22 @@ def vram_livre_gb():
 
 
 def main():
+    try:
+        import torch
+    except ImportError:
+        print('CUDA NÃO TESTADO: PyTorch não instalado', file=sys.stderr)
+        return 2
     if not torch.cuda.is_available():
-        print('CUDA indisponível; teste não executado')
-        return
-    while vram_livre_gb() < 1.0:  # não disputa a placa com o modelo carregado
-        time.sleep(60)
+        print('CUDA NÃO TESTADO: GPU indisponível', file=sys.stderr)
+        return 2
+    from mcrmeta.accelerator import Accelerator
+    import mcr_melhorias as MM
+    deadline = time.monotonic() + 300
+    while vram_livre_gb() < 1.0:
+        if time.monotonic() >= deadline:
+            print('CUDA NÃO TESTADO: VRAM insuficiente', file=sys.stderr)
+            return 2
+        time.sleep(5)
     cpu = Accelerator('cpu')
     gpu_antigo = Accelerator('cuda')
     rng = np.random.default_rng(20261111)
@@ -51,9 +59,11 @@ def main():
     t = time.perf_counter(); gpu_antigo.window_correlation(x, p); torch.cuda.synchronize(); t_g64 = time.perf_counter() - t
     r = {'casos': 10000, 'acima_de_0.002': falhas, 'maior_diferenca': pior, 'gpu': torch.cuda.get_device_name(0),
          'serie_2M_janela_24_s': {'cpu_float64': round(t_cpu, 3), 'gpu_float64_original': round(t_g64, 3), 'gpu_float32_v31': round(t_g32, 3)}}
+    (AQUI / 'RESULTADOS').mkdir(exist_ok=True)
     (AQUI / 'RESULTADOS' / 'estresse_cuda.json').write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding='utf-8')
     print(json.dumps(r, ensure_ascii=False))
+    return int(falhas > 0)
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())
