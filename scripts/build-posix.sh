@@ -13,7 +13,7 @@ py=$(python3 app/install_recovery.py --target .venv-build --build)
 mkdir -p release-staging
 stage=$(mktemp -d "$root/release-staging/posix.XXXXXX")
 trap 'rm -rf "$stage"' EXIT
-args=(--noconfirm --clean --name MMC --paths app --add-data 'assets:assets' --collect-all soundfile --collect-all _soundfile_data --collect-all cv2 --distpath "$stage/dist" --workpath "$stage/build" --specpath "$stage")
+args=(--noconfirm --clean --name MMC --paths app --add-data 'assets:assets' --collect-all soundfile --collect-all _soundfile_data --collect-all cv2 --hidden-import PIL._tkinter_finder --hidden-import PIL._imagingtk --distpath "$stage/dist" --workpath "$stage/build" --specpath "$stage")
 if [[ $kind == mac* ]]; then args+=(--windowed --icon "$root/assets/mmc.icns" --osx-bundle-identifier com.douglascavasso.mmc); fi
 # --specpath changes spec location; use absolute paths for source/assets
 for i in "${!args[@]}"; do case "${args[$i]}" in app) args[$i]="$root/app";; assets:assets) args[$i]="$root/assets:assets";; esac; done
