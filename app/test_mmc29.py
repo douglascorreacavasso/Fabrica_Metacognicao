@@ -1,3 +1,4 @@
+from contextlib import closing
 import json, tempfile, unittest, sqlite3, wave
 from pathlib import Path
 import numpy as np
@@ -14,7 +15,7 @@ class Integration(unittest.TestCase):
             for i in range(10):writer.write(np.full((64,64,3),i*20,dtype=np.uint8))
             writer.release();(p/'grafo.json').write_text(json.dumps({'nodes':['a','b'],'edges':[{'source':'a','target':'x'}]}));
             db=p/'origem.db'
-            with sqlite3.connect(db) as c:c.executescript('CREATE TABLE nodes(id PRIMARY KEY); CREATE TABLE edges(source,target); INSERT INTO nodes VALUES (1),(2); INSERT INTO edges VALUES (1,2),(2,3);')
+            with closing(sqlite3.connect(db)) as c, c:c.executescript('CREATE TABLE nodes(id PRIMARY KEY); CREATE TABLE edges(source,target); INSERT INTO nodes VALUES (1),(2); INSERT INTO edges VALUES (1,2),(2,3);')
             before=fabrica.digest(db); result=fabrica.run([p],p/'mem.sqlite');self.assertEqual(result['estados'],{'observado':6});self.assertEqual(result['modalidades'],{'texto':1,'imagem':1,'audio':1,'video':1,'grafo':2});self.assertEqual(fabrica.digest(db),before);self.assertEqual(len(result['diagnosticos']),2)
             m=fabrica.Memory(p/'mem.sqlite');self.assertEqual(len(m.export()['observacoes']),6);m.close()
     def test_damaged(self):
