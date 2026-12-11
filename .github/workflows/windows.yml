@@ -7,9 +7,20 @@ on:
         type: boolean
         default: false
   push:
+    branches: [main]
     tags: ['v*']
+    paths:
+      - 'app/**'
+      - 'scripts/**'
+      - 'packaging/**'
+      - 'assets/**'
+      - 'VERSION'
+      - '.github/workflows/windows.yml'
 permissions:
   contents: read
+concurrency:
+  group: desktop-validation-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
 jobs:
   windows:
     runs-on: windows-2022
