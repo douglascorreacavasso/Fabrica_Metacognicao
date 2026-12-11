@@ -1,0 +1,33 @@
+{
+  "success": true,
+  "platform": "linux",
+  "events": [
+    {
+      "interrupted_install_recovered": true
+    },
+    {
+      "stage": "base preflight",
+      "executable": "/tmp/MMC 31.3.3 instalação limpa/.venv-runtime/bin/python",
+      "code": 0,
+      "output": ""
+    },
+    {
+      "stage": "pip check",
+      "executable": "/tmp/MMC 31.3.3 instalação limpa/.venv-runtime/bin/python",
+      "code": 0,
+      "output": "No broken requirements found.\n"
+    },
+    {
+      "stage": "runtime imports",
+      "executable": "/tmp/MMC 31.3.3 instalação limpa/.venv-runtime/bin/python",
+      "code": 0,
+      "output": "Runtime imports OK\n"
+    },
+    {
+      "stage": "application smoke",
+      "executable": "/tmp/MMC 31.3.3 instalação limpa/.venv-runtime/bin/python",
+      "code": 0,
+      "output": ""
+    }
+  ]
+}

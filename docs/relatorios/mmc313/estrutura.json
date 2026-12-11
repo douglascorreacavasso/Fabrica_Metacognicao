@@ -1,0 +1,66 @@
+{
+  "motores_e_funcoes_preservados_byte_a_byte": [
+    "mfo.py",
+    "mre.py",
+    "mrc.py",
+    "mcr_melhorias.py",
+    "meta.py",
+    "fabrica.py",
+    "cognicao31.py",
+    "cognicao_dados.py",
+    "evolucao.py",
+    "tutorial.py",
+    "bancada31.py"
+  ],
+  "raiz": [
+    "README.md",
+    "index.html",
+    "index.js",
+    "install.html",
+    "AUTHORS.md",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "VERSION",
+    ".github/workflows/windows.yml",
+    "INSTALAR_WINDOWS.bat",
+    "ABRIR_PROGRAMA_WINDOWS.bat",
+    "VERIFICAR_WINDOWS.bat",
+    "GERAR_INSTALADOR_WINDOWS.bat",
+    "ABRIR_PROGRAMA_LINUX_MAC.sh",
+    "VERIFICAR_LINUX_MAC.sh"
+  ],
+  "yaml": true,
+  "links_html": true,
+  "icone_ico_resolucoes": [
+    [
+      16,
+      16
+    ],
+    [
+      24,
+      24
+    ],
+    [
+      32,
+      32
+    ],
+    [
+      48,
+      48
+    ],
+    [
+      64,
+      64
+    ],
+    [
+      128,
+      128
+    ],
+    [
+      256,
+      256
+    ]
+  ],
+  "icone_icns": true,
+  "binarios_nativos": false
+}

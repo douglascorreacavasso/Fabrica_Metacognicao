@@ -12,3 +12,17 @@ dist/
 release/
 *.spec.tmp
 archives/
+
+.venv-build/
+.venv-runtime/
+release-staging/
+release-backup-*/
+logs/
+MMC.spec
+.venv-runtime.old-*/
+.venv-build.old-*/
+
+.venv-*.install-lock
+wheelhouse/
+
+.venv-*.install-journal.json

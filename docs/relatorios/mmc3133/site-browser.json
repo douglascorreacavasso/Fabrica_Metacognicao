@@ -1,0 +1,8 @@
+{
+  "cenarios_browser": 5,
+  "paginas": 10,
+  "mock_release": true,
+  "downloads_reais": false,
+  "responsividade": true,
+  "assets": "local inline for isolated rendering"
+}

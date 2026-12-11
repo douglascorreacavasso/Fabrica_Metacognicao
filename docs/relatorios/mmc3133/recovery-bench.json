@@ -1,0 +1,20 @@
+{
+  "cycles": 100000,
+  "attempts": 1145606,
+  "successful_routes": 44875,
+  "correctly_exhausted": 55125,
+  "scenarios": {
+    "no_python": 10058,
+    "network": 9996,
+    "corrupt": 10023,
+    "offline": 10035,
+    "wheel": 10034,
+    "conflict": 10056,
+    "valid": 9985,
+    "timeout": 10047,
+    "all_fail": 9946,
+    "permission": 9820
+  },
+  "failures": [],
+  "method": "simulated outcomes; actual selector, no OS installation"
+}

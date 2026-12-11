@@ -1,22 +1,11 @@
-# Publicação no GitHub
+# Publicação multiplataforma no GitHub
 
-## Preparação
+O ZIP é plano: `index.html`, `index.js`, `README.md`, `VERSION`, arquivos básicos, scripts e `.github` ficam na própria raiz extraída. Extraia diretamente na pasta do repositório (sem criar um segundo nível). O nome sugerido é `fabrica-metacognicao`. Confirme autoria, e-mail público e licenças. A pasta `archives/` é histórica e está ignorada por padrão; não force publicação de referências de terceiros nem dados privados.
 
-O nome sugerido é `fabrica-metacognicao`, no perfil `douglascorreacavasso`. Confirme o endereço de contato e escolha a licença antes da publicação. O ZIP inclui material histórico em `archives/` para preservar a origem, mas essa pasta está no `.gitignore` porque inclui referências externas e requer avaliação de licenças. Revise também os relatórios históricos antes de publicação. Não force a inclusão de bases privadas, dados de usuários ou mídias sensíveis.
+1. Copie os arquivos do ZIP para a raiz do repositório, incluindo `.github/` e `.gitignore`. Faça commit/push. Confira no GitHub se `index.html` e `README.md` aparecem no primeiro nível.
+2. Abra Actions → **Desktop installers** → Run workflow. O fluxo compila Windows x64, Linux x64, Mac Intel e Mac ARM e roda testes nativos; os quatro artefatos são separados. Com a opção padrão `publish_release=false`, o fluxo manual não publica release. A workflow **Tests** também verifica a resolução em Windows Python 3.12 e 3.14.
+3. Depois que as verificações passarem, publique a tag `v31.3.3` (`git tag v31.3.3` / `git push origin v31.3.3`). A tag apenas dispara a validação. Depois da homologação e autorização expressa, execute manualmente o fluxo na tag com `publish_release=true`. A workflow monta a release em rascunho somente com os quatro pacotes e relatórios validados, gera um manifesto SHA-256 único e publica. Se alguma plataforma falhar, não publica. Não force uma release incompleta. Se o rascunho ficou incompleto, investigue antes de limpar e reexecutar; não sobrescreva uma release pública com artefatos diferentes. Configure permissão de escrita do token conforme regras da organização.
+4. Settings → Pages → Deploy from a branch → main → / (root). O `index.html` é a apresentação e `install.html` a página de instalação. `index.js` resolve o proprietário/repositório a partir de GitHub Pages padrão; em domínio personalizado, ajuste o fallback. Downloads são vinculados à versão específica e verificados pela API. Se a arquitetura não puder ser determinada, a pessoa escolhe. Confirme os links em uma sessão sem login.
+5. Antes de disponibilizar publicamente, homologue também Windows 10/11, Linux e Mac em computadores reais; revise as licenças e assinatura de código/notarização. O processo automatizado não substitui esses testes. A configuração atual não inclui certificados. Não desative proteções do sistema para instalar binários.
 
-1. Extraia o ZIP e copie o conteúdo da pasta do projeto, incluindo `.github` e `.gitignore`, para o repositório local.
-2. Faça commit e push. No GitHub Desktop, confira os arquivos antes de confirmar o commit. Não adicione a pasta `archives/` sem revisão.
-3. Na aba **Actions**, execute manualmente **Windows installer**. O fluxo executará testes, compilação, teste do EXE, instalação/desinstalação e gerará o artefato `MMC-Windows-x64` se todas as etapas passarem.
-4. Para publicar a release, crie e envie a tag `v31.2.0`. O fluxo publica automaticamente `MMC-Setup-x64.exe`, relatórios e SHA-256 após sucesso. Se a organização restringir escrita do token, ajuste permissões ou publique manualmente os artefatos verificados.
-5. Em Settings → Pages, selecione Deploy from a branch, `main` e `/ (root)`. O `index.html` será a página inicial. A página `install.html` contém o passo a passo. Em hospedagem GitHub Pages de projeto, o link é ajustado automaticamente conforme proprietário e repositório; em outro domínio revise `assets/site.js`.
-6. Abra a página e teste os links da release em uma sessão sem login. Faça homologação manual do instalador em Windows 10/11 x64.
-
-```sh
-git add .
-git commit -m "Organiza MMC 31.2.0 para publicacao"
-git push
-git tag v31.2.0
-git push origin v31.2.0
-```
-
-O fluxo manual gera um artefato, mas não publica release. A tag aciona publicação após validação. O instalador não foi compilado neste ambiente Linux; não publique uma release vazia como produto pronto.
+A versão 31.3.3 entregue é código-fonte, não uma release com executáveis já gerados. Nenhuma alteração foi enviada ao GitHub nesta revisão.

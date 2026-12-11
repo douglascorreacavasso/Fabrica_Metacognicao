@@ -1,0 +1,1 @@
+{"ok": true, "cenarios": 9, "verificacoes": 47, "interface": true, "navegacao_e_preservacao": true, "platform": "linux", "machine": "x86_64", "version": "31.3.1", "numpy": "2.3.5", "opencv": "4.13.0", "soundfile": "0.13.1"}

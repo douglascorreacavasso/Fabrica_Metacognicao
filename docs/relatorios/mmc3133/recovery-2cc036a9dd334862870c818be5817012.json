@@ -1,0 +1,66 @@
+{
+  "success": true,
+  "platform": "linux",
+  "events": [
+    {
+      "stage": "candidate preflight",
+      "executable": "/opt/pyvenv/bin/python",
+      "code": 0,
+      "output": ""
+    },
+    {
+      "stage": "create environment",
+      "executable": "/opt/pyvenv/bin/python",
+      "code": 0,
+      "output": ""
+    },
+    {
+      "stage": "dependencies offline",
+      "executable": "/tmp/MMC 31.3.3 instalação limpa/.venv-runtime/bin/python",
+      "code": 1,
+      "output": "WARNING: The directory '/home/oai/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.\nLooking in links: /tmp/MMC 31.3.3 instalação limpa/wheelhouse\nProcessing ./wheelhouse/numpy-2.3.5-cp313-cp313-manylinux_2_28_x86_64.whl (from -r /tmp/MMC 31.3.3 instalação limpa/app/requirements.txt (line 1))\nProcessing ./wheelhouse/pillow-12.3.0-cp313-cp313-manylinux_2_28_x86_64.whl (from -r /tmp/MMC 31.3.3 instalação limpa/app/requirements.txt (line 2))\nProcessing ./wheelhouse/soundfile-0.13.1-py3-none-manylinux_2_28_x86_64.whl (from -r /tmp/MMC 31.3.3 instalação limpa/app/requirements.txt (line 3))\nERROR: Could not find a version that satisfies the requirement opencv-python-headless<5,>=4.8 (from versions: none)\nERROR: No matching distribution found for opencv-python-headless<5,>=4.8\n"
+    },
+    {
+      "stage": "create environment",
+      "executable": "/opt/pyvenv/bin/python",
+      "code": 0,
+      "output": ""
+    },
+    {
+      "stage": "dependencies offline-full",
+      "executable": "/tmp/MMC 31.3.3 instalação limpa/.venv-runtime/bin/python",
+      "code": 0,
+      "output": "WARNING: The directory '/home/oai/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.\nLooking in links: /tmp/MMC 31.3.3 instalação limpa/wheelhouse\nProcessing ./wheelhouse/numpy-2.3.5-cp313-cp313-manylinux_2_28_x86_64.whl (from -r /tmp/MMC 31.3.3 instalação limpa/app/requirements-full.txt (line 1))\nProcessing ./wheelhouse/pillow-12.3.0-cp313-cp313-manylinux_2_28_x86_64.whl (from -r /tmp/MMC 31.3.3 instalação limpa/app/requirements-full.txt (line 2))\nProcessing ./wheelhouse/soundfile-0.13.1-py3-none-manylinux_2_28_x86_64.whl (from -r /tmp/MMC 31.3.3 instalação limpa/app/requirements-full.txt (line 3))\nProcessing ./wheelhouse/opencv_python-4.13.0.92-cp37-abi3-manylinux_2_28_x86_64.whl (from -r /tmp/MMC 31.3.3 instalação limpa/app/requirements-full.txt (line 4))\nProcessing ./wheelhouse/cffi-2.0.0-cp313-cp313-manylinux2014_x86_64.whl (from soundfile<1,>=0.12->-r /tmp/MMC 31.3.3 instalação limpa/app/requirements-full.txt (line 3))\nProcessing ./wheelhouse/pycparser-3.0-py3-none-any.whl (from cffi>=1.0->soundfile<1,>=0.12->-r /tmp/MMC 31.3.3 instalação limpa/app/requirements-full.txt (line 3))\nInstalling collected packages: pycparser, Pillow, numpy, opencv-python, cffi, soundfile\n\nSuccessfully installed Pillow-12.3.0 cffi-2.0.0 numpy-2.3.5 opencv-python-4.13.0.92 pycparser-3.0 soundfile-0.13.1\n"
+    },
+    {
+      "stage": "base preflight",
+      "executable": "/tmp/MMC 31.3.3 instalação limpa/.venv-runtime/bin/python",
+      "code": 0,
+      "output": ""
+    },
+    {
+      "stage": "pip check",
+      "executable": "/tmp/MMC 31.3.3 instalação limpa/.venv-runtime/bin/python",
+      "code": 0,
+      "output": "WARNING: The directory '/home/oai/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.\nNo broken requirements found.\n"
+    },
+    {
+      "stage": "runtime imports",
+      "executable": "/tmp/MMC 31.3.3 instalação limpa/.venv-runtime/bin/python",
+      "code": 0,
+      "output": "Runtime imports OK\n"
+    },
+    {
+      "stage": "application smoke",
+      "executable": "/tmp/MMC 31.3.3 instalação limpa/.venv-runtime/bin/python",
+      "code": 0,
+      "output": ""
+    },
+    {
+      "selected": [
+        "/opt/pyvenv/bin/python",
+        "offline-full"
+      ]
+    }
+  ]
+}

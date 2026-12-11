@@ -1,0 +1,1 @@
+Tentativas com Playwright/Chromium, usando resposta mock e URL de teste, depois servidor local: net::ERR_BLOCKED_BY_ADMINISTRATOR. Nenhum cenário de renderização concluído. Testes Node.js e links HTML estáticos aprovados. O script test-site.py fica disponível para execução em ambiente autorizado.

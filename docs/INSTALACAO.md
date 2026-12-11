@@ -1,37 +1,33 @@
-# Instalação local — MMC 31.2.0
+# Instalação e verificação — MMC 31.3.3
 
-## Windows x64 (distribuição prevista)
+## Distribuição para o usuário final
 
-Windows 10/11 x64 é o alvo de distribuição; a compilação automatizada utiliza Windows Server 2022. Ainda não houve homologação em máquina física com Windows 10/11.
+O destino é um pacote nativo pré-compilado e autocontido, e não um script que exige que o usuário instale Python ou Inno Setup. Consulte `install.html` ou Releases. A versão 31.3.3 só ficará disponível depois da compilação e verificação nativa no GitHub Actions. O ZIP-fonte não contém binários e não promete que o fluxo remoto já passou.
 
-A release deve conter `MMC-Setup-x64.exe`, `SHA256SUMS.txt` e relatórios de autoteste. Baixe apenas da seção Releases do repositório oficial. Compare o hash no PowerShell:
+1. Baixe o instalador correspondente ao sistema e arquitetura. Confirme sua origem e o SHA-256 de `SHA256SUMS.txt`.
+2. Windows 10/11 x64: abra `MMC-Setup-x64.exe`. Por usuário, instalação padrão `%LOCALAPPDATA%\Programs\MMC`. Abra pelo menu Iniciar. O menu também contém **Verificar instalação MMC**. A pasta portátil ZIP deve ser extraída por inteiro; não copie apenas MMC.exe.
+3. Ubuntu 22.04+ x64 / Debian compatível: `sudo apt install ./MMC-Linux-x64.deb`. O gerenciador de pacotes instala dependências de sistema; uma conexão pode ser necessária. Menu: Fábrica de Metacognição, ou `mmc`. Verifique pelo menu ou `mmc --verify-install`.
+4. macOS 15+ (Intel ou Apple Silicon): selecione o `.pkg` correto (Sobre Este Mac). Abra o pacote pelo Installer, que pode solicitar autorização administrativa. A aplicação `MMC.app` ficará em Aplicativos. Verificação: `/Applications/MMC.app/Contents/MacOS/MMC --verify-install`. Não há assinatura de desenvolvedor Apple/notarização nesta entrega, portanto Gatekeeper pode impedir a instalação; não desative o Gatekeeper. A publicação pública depende também de revisão da assinatura e licenças.
 
-```powershell
-Get-FileHash .\MMC-Setup-x64.exe -Algorithm SHA256
-```
+Verifique o SHA-256 com `Get-FileHash .\MMC-Setup-x64.exe -Algorithm SHA256` no PowerShell, `sha256sum MMC-Linux-x64.deb` no Linux ou `shasum -a 256 MMC-macOS-arm64.pkg` no Mac. Compare com a linha correspondente do manifesto. A verificação interna executa os nove cenários reais, navegação e preservação de sessão, e grava `~/.mmc29/verificacao-instalacao.json` sem escrever no banco real. Um erro de inicialização gera `~/.mmc29/startup-error.log` quando possível.
 
-Abra o instalador, escolha o destino e opcionalmente o atalho de área de trabalho. A instalação padrão será em `%LOCALAPPDATA%\Programs\MMC`. O atalho executa `MMC.exe`. Não é necessária a instalação separada de Python quando o pacote congelado estiver publicado. A desinstalação é feita pelos aplicativos instalados do Windows e não deve excluir a memória em `%USERPROFILE%\.mmc29`.
+## Desenvolvimento por código-fonte
 
-Se ainda não houver release, use o código-fonte ou compile o instalador. Não existe download de binário válido antes da compilação. Assinatura digital não configurada.
+Windows: extraia o ZIP em pasta gravável. Clique `INSTALAR_WINDOWS.bat` (ambiente virtual, resolução de dependências, testes de instalação) e `ABRIR_PROGRAMA_WINDOWS.bat` (abre a versão desta pasta). `VERIFICAR_WINDOWS.bat` verifica o aplicativo instalado ou o ambiente virtual existente. Não requer Inno Setup para executar código-fonte. Se não houver CPython padrão x64 3.11–3.14 com Tk, o script tenta instalar Python 3.12 por usuário via WinGet. Se WinGet ou rede não estiver disponível, há instrução de erro; não altera o Python global já instalado. O ambiente virtual usa wheels binários; falhas de disponibilidade interrompem o processo. O Python 3.14 relatado anteriormente não é compatível com o antigo PyInstaller 6.12; a versão 31.3 usa 6.22.3, que declara suporte a 3.14. O teste de resolução em Windows 3.14 foi incluído no CI, mas não rodado localmente.
 
-## Código-fonte
+Linux/macOS: CPython padrão 3.11–3.14 64 bits com Tk; `sh ABRIR_PROGRAMA_LINUX_MAC.sh`. Em Ubuntu, `sudo apt install python3 python3-venv python3-tk` pode ser necessário. Mac: Python oficial python.org ou equivalente com Tk. A execução por fonte não é o instalador nativo. A primeira instalação requer rede ou wheelhouse compatível previamente preparado.
 
-Windows: instale Python 3.11/3.12 x64 com Tk e launcher `py`; extraia o ZIP e execute `app\iniciar_windows.bat`. Linux/macOS: instale Python e Tk, execute `sh app/iniciar_linux_mac.sh`. Internet pode ser necessária para dependências iniciais. Codecs variam por sistema.
+## Compilar as distribuições
 
-## Compilar no Windows
+Use `GERAR_INSTALADOR_WINDOWS.bat` para criar o instalador em `release/`. O script usa Inno Setup 6 (busca em diretórios e registro; se ausente, tenta WinGet), venv isolada, testes unitários, PyInstaller, autoteste do executável, instalação e desinstalação temporárias com identidade distinta, e manifesto. Um build local testa instalador isolado; a CI limpa testa exatamente o binário de produção. Não publique se o processo falhar. A workflow `Desktop installers` realiza compilação Linux e macOS em suas plataformas respectivas, instalação e autoteste nativo, e bloqueia a publicação se alguma etapa falhar. `bash scripts/build-posix.sh` é a opção de desenvolvimento para compilar em Linux ou Mac, não instala pacotes automaticamente no sistema local; as verificações de instalação usam runners dedicados. Não existe compilação cruzada via PyInstaller.
 
-Instale Python 3.12 x64 e Inno Setup 6.3.3. Na raiz, execute PowerShell:
+## Atualização e desinstalação
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\build-windows.ps1
-```
+Feche o programa e faça backup privado de `~/.mmc29` com a memória fechada. Desinstalação pelo Windows Apps, `sudo apt remove fabrica-metacognicao` no Linux, mover MMC.app para Lixeira no Mac. Não apague a memória. Arquivos de dados ficam fora da pasta de instalação. Em caso de falha, preserve relatórios e banco; envie mensagem de erro sanitizada ao desenvolvedor.
 
-O script instala dependências, executa testes, congela o aplicativo, executa um autoteste do EXE, compila o instalador, instala em diretório temporário, repete o autoteste e desinstala. O resultado final é `release/MMC-Setup-x64.exe`, acompanhado de checksums e relatórios. A política Bypass vale somente para o processo invocado; não modifique a política global.
+## Correção de instalação 31.3.1
 
-## Atualização e recuperação
+Se a versão 31.3.0 exibir `SyntaxError: '(' was never closed` após `No broken requirements found`, atualize os arquivos do projeto para 31.3.1. O problema estava na passagem das aspas de `print("Runtime imports OK")` pelo Windows PowerShell 5.1, não nas dependências instaladas. Não é necessário reinstalar Python, Inno Setup ou apagar a memória para corrigir esse erro. É possível sobrepor o ZIP de atualização à raiz já extraída, preservando `.venv-runtime` e `.venv-build`. Execute `INSTALAR_WINDOWS.bat`, depois `ABRIR_PROGRAMA_WINDOWS.bat`. O novo preflight é um arquivo Python e retorna código de saída diferente de zero se uma biblioteca realmente falhar. Execute `VERIFICAR_WINDOWS.bat` para testar a versão da pasta atual. Os resultados da CI devem confirmar o comportamento em Windows antes de distribuir o instalador compilado.
 
-Faça backup privado de `~/.mmc29/memoria.sqlite` com o programa fechado. Mantenha o instalador anterior até verificar a nova versão. Não apague o banco para corrigir falhas de inicialização. Use uma cópia para investigação. Para suporte, envie versão, plataforma e mensagem de erro sanitizada.
-
-## Revisão 31.2.0
-
-A raiz oferece `GERAR_INSTALADOR_WINDOWS.bat`: no Windows com Python 3.12 x64 no PATH e Inno Setup 6 instalado, execute-o para compilar e validar a distribuição. A opção preferida para distribuição é a workflow Windows installer do GitHub, que realiza instalação silenciosa, autoteste e desinstalação. O beta tester usa somente o instalador publicado, não precisa executar scripts. O AppUserModelID do processo e dos atalhos é `Douglas.Cavasso.MMC.Desktop`. A configuração segue https://learn.microsoft.com/en-us/windows/win32/shell/appids e https://jrsoftware.org/inno-setup/documentation/topic_iconssection.htm; a aparência da barra de tarefas precisa de verificação visual no Windows. Leia também GUIA_BETA.md.
+## Recuperação 31.3.3
+Consulte [PROTOCOLO_INSTALACAO.md](PROTOCOLO_INSTALACAO.md). Execute `INSTALAR_LINUX_MAC.sh` para instalação por fonte no Linux/Mac. Os scripts de recuperação não são instaladores nativos homologados.

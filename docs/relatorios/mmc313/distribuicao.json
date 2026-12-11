@@ -1,0 +1,15 @@
+{
+  "ciclos_solicitados": 100000,
+  "ciclos_concluidos": 100000,
+  "execucoes_aprovadas": 400100,
+  "por_perfil": {
+    "runtime": 100000,
+    "release_gate": 100000,
+    "lesson_state": 100000,
+    "export_paths": 100000,
+    "atomic_filesystem": 100
+  },
+  "falhas": [],
+  "segundos": 8.948,
+  "metodo": "pol\u00edticas em c\u00f3digo e caminhos reais, n\u00e3o instala\u00e7\u00f5es nativas"
+}

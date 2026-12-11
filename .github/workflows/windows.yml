@@ -1,48 +1,87 @@
-name: Windows installer
+name: Desktop installers
 on:
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: "Publicacao autorizada apos homologacao dos quatro pacotes"
+        type: boolean
+        default: false
   push:
     tags: ['v*']
 permissions:
   contents: read
 jobs:
-  build:
+  windows:
     runs-on: windows-2022
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install Inno Setup
-        shell: pwsh
-        run: choco install innosetup --version=6.3.3 -y --no-progress
-      - name: Build and test installer
-        shell: pwsh
-        run: ./scripts/build-windows.ps1
+          architecture: x64
+      - run: choco install innosetup --version=6.3.3 -y --no-progress
+      - name: Build, install, run and uninstall Windows
+        shell: powershell
+        run: ./scripts/build-windows.ps1 -CI
       - uses: actions/upload-artifact@v4
         with:
           name: MMC-Windows-x64
           path: release/*
           if-no-files-found: error
+  posix:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-22.04
+            target: Linux-x64
+          - runner: macos-15
+            target: macOS-arm64
+          - runner: macos-15-intel
+            target: macOS-x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y xvfb xauth python3-tk libgomp1 libglib2.0-0 libx11-6 libxext6 libxrender1 libxft2 libfontconfig1
+      - name: Build, install and run native package
+        shell: bash
+        run: bash scripts/build-posix.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MMC-${{ matrix.target }}
+          path: release/*
+          if-no-files-found: error
   publish:
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: build
-    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_release && startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, posix]
+    runs-on: ubuntu-22.04
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: MMC-Windows-x64
-          path: release
-      - name: Publish release assets
+          pattern: MMC-*
+          path: incoming
+      - name: Verify all assets and reports before publication
+        shell: bash
+        run: python3 scripts/assemble-release.py incoming publish "$GITHUB_REF_NAME"
+      - name: Publish complete release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+        shell: bash
         run: |
+          set -euo pipefail
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" release/* --clobber
-          else
-            gh release create "$GITHUB_REF_NAME" release/* --verify-tag --generate-notes
+            echo 'Release already exists; use a new version/tag rather than overwrite a published package.' >&2
+            exit 1
           fi
+          gh release create "$GITHUB_REF_NAME" publish/* --verify-tag --generate-notes --draft
+          gh release edit "$GITHUB_REF_NAME" --draft=false

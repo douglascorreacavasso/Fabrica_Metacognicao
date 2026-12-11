@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Fábrica de Metacognição
+Comment=Laboratório local de dados e memória
+Exec=/usr/bin/mmc
+Icon=mmc
+Terminal=false
+Categories=Science;Utility;
+StartupNotify=true

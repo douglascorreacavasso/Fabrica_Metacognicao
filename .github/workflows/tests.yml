@@ -13,4 +13,44 @@ jobs:
       - run: python -m pip install -r app/requirements.txt
       - run: python -m unittest discover -s app -v
       - run: python -m compileall -q app
+      - run: python app/bancada_recovery.py --cycles 100000 --output /tmp/mmc-recovery.json
       - run: python app/bancada31.py --ciclos 1000 --saida /tmp/mmc-regression.json
+      - run: node scripts/test-download.cjs 1000
+      - run: python app/bancada_distribuicao.py --ciclos 1000 --saida /tmp/mmc-distribution.json
+      - run: sudo apt-get update && sudo apt-get install -y xvfb xauth
+      - run: xvfb-run -a python app/launcher.py --self-test /tmp/mmc-smoke.json
+  python-windows:
+    strategy:
+      matrix:
+        python: ['3.12', '3.14']
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          architecture: x64
+      - run: >-
+          python -m pip install --only-binary=:all: -r app/requirements.txt -r packaging/requirements-build.txt
+      - run: python -m pip check
+      - run: python -m PyInstaller --version
+      - run: python -m unittest discover -s app -v
+      - run: python app/launcher.py --self-test smoke.json
+      - run: python app/runtime_policy.py --smoke smoke.json --platform win32
+      - name: Source install, runner and verification with Windows PowerShell 5.1
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:MMC_PYTHON = (Get-Command python.exe).Source
+          $target = Join-Path $env:RUNNER_TEMP 'MMC instalação com espaços'
+          New-Item -ItemType Directory -Path $target -Force | Out-Null
+          foreach ($name in @('app','scripts','assets','VERSION','packaging','ABRIR_PROGRAMA_WINDOWS.bat')) {
+            Copy-Item -LiteralPath (Join-Path $env:GITHUB_WORKSPACE $name) -Destination $target -Recurse
+          }
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $target 'scripts\install-source-windows.ps1')
+          if ($LASTEXITCODE -ne 0) { throw 'Source install failed' }
+          $report = Join-Path $target 'runner smoke report.json'
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $target 'scripts\run-windows.ps1') -SelfTestReport $report
+          if ($LASTEXITCODE -ne 0) { throw 'Source runner failed' }
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $target 'scripts\verify-windows.ps1')
+          if ($LASTEXITCODE -ne 0) { throw 'Source verification failed' }

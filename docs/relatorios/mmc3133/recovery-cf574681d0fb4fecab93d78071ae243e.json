@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "platform": "linux",
+  "events": [
+    {
+      "stage": "base preflight",
+      "executable": "/tmp/MMC 31.3.3 instalação final/.venv-runtime/bin/python",
+      "code": 0,
+      "output": ""
+    },
+    {
+      "stage": "pip check",
+      "executable": "/tmp/MMC 31.3.3 instalação final/.venv-runtime/bin/python",
+      "code": 0,
+      "output": "WARNING: The directory '/home/oai/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.\nNo broken requirements found.\n"
+    },
+    {
+      "stage": "runtime imports",
+      "executable": "/tmp/MMC 31.3.3 instalação final/.venv-runtime/bin/python",
+      "code": 0,
+      "output": "Runtime imports OK\n"
+    }
+  ]
+}

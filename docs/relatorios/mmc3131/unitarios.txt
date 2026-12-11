@@ -1,0 +1,71 @@
+test_gui_policy (test_distribution.DistributionTests.test_gui_policy) ... ok
+test_protect_exports (test_distribution.DistributionTests.test_protect_exports) ... ok
+test_py314 (test_distribution.DistributionTests.test_py314) ... ok
+test_release_complete_fixture (test_distribution.DistributionTests.test_release_complete_fixture) ... ok
+test_release_missing (test_distribution.DistributionTests.test_release_missing) ... ok
+test_release_wrong_platform (test_distribution.DistributionTests.test_release_wrong_platform) ... ok
+test_release_wrong_version (test_distribution.DistributionTests.test_release_wrong_version) ... ok
+test_conflicting (test_mmc29.Integration.test_conflicting) ... ok
+test_damaged (test_mmc29.Integration.test_damaged) ... ok
+test_feedback_persistent (test_mmc29.Integration.test_feedback_persistent) ... ok
+test_independent_promotion (test_mmc29.Integration.test_independent_promotion) ... ok
+test_library_no_shortcut (test_mmc29.Integration.test_library_no_shortcut) ... ok
+test_multimodal (test_mmc29.Integration.test_multimodal) ... ok
+test_no_trivial_rule (test_mmc29.Integration.test_no_trivial_rule) ... ok
+test_unsupported (test_mmc29.Integration.test_unsupported) ... ok
+test_batch_order (test_mmc30.Evolution.test_batch_order) ... ok
+test_graph_types (test_mmc30.Evolution.test_graph_types) ... ok
+test_no_truth_promotion (test_mmc30.Evolution.test_no_truth_promotion) ... ok
+test_persistent_migration (test_mmc30.Evolution.test_persistent_migration) ... ok
+test_recipe_constraint (test_mmc30.Evolution.test_recipe_constraint) ... ok
+test_causal_bounds (test_mmc31.MMC31.test_causal_bounds) ... ok
+test_index_reopen (test_mmc31.MMC31.test_index_reopen) ... ok
+test_injection_is_data (test_mmc31.MMC31.test_injection_is_data) ... ok
+test_multimodal_index (test_mmc31.MMC31.test_multimodal_index) ... ok
+test_pagination (test_mmc31.MMC31.test_pagination) ... ok
+test_planning (test_mmc31.MMC31.test_planning) ... ok
+test_source_links (test_mmc31.MMC31.test_source_links) ... ok
+test_typed_edges (test_mmc31.MMC31.test_typed_edges) ... ok
+test_periodo_com_passeio_aleatorio (test_motores_v28_1.TestMCR31.test_periodo_com_passeio_aleatorio) ... ok
+test_ruido_nao_e_periodo (test_motores_v28_1.TestMCR31.test_ruido_nao_e_periodo) ... ok
+test_celsius_com_erro_do_modelo (test_motores_v28_1.TestMFO.test_celsius_com_erro_do_modelo) ... ok
+test_divisao_zero (test_motores_v28_1.TestMFO.test_divisao_zero) ... ok
+test_nao_comutatividade (test_motores_v28_1.TestMFO.test_nao_comutatividade) ... ok
+test_poucos_exemplos (test_motores_v28_1.TestMFO.test_poucos_exemplos) ... ok
+test_racional_por_enumeracao (test_motores_v28_1.TestMFO.test_racional_por_enumeracao) ... <string>:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4e8883be20>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<string>:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4e8883bc40>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<string>:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4e8883bf10>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<string>:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4e886f8e50>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_sintese_linear (test_motores_v28_1.TestMFO.test_sintese_linear) ... ok
+test_custo_negativo (test_motores_v28_1.TestMRC.test_custo_negativo) ... ok
+test_limite_expansoes (test_motores_v28_1.TestMRC.test_limite_expansoes) ... ok
+test_meta_inatingivel (test_motores_v28_1.TestMRC.test_meta_inatingivel) ... ok
+test_meta_ja_satisfeita (test_motores_v28_1.TestMRC.test_meta_ja_satisfeita) ... ok
+test_plano_custo_minimo (test_motores_v28_1.TestMRC.test_plano_custo_minimo) ... ok
+test_precondicao_ausente (test_motores_v28_1.TestMRC.test_precondicao_ausente) ... ok
+test_sintese_receita (test_motores_v28_1.TestMRC.test_sintese_receita) ... ok
+test_conflito (test_motores_v28_1.TestMRE.test_conflito) ... ok
+test_conteudo_adulterado_perde_autorizacao (test_motores_v28_1.TestMRE.test_conteudo_adulterado_perde_autorizacao) ... ok
+test_dado_ausente_nao_e_falso (test_motores_v28_1.TestMRE.test_dado_ausente_nao_e_falso) ... ok
+test_inducao_bissexto_com_excecao (test_motores_v28_1.TestMRE.test_inducao_bissexto_com_excecao) ... ok
+test_nao_aprova_candidato (test_motores_v28_1.TestMRE.test_nao_aprova_candidato) ... ok
+test_prioridade_seguranca (test_motores_v28_1.TestMRE.test_prioridade_seguranca) ... ok
+test_regra_aplicavel (test_motores_v28_1.TestMRE.test_regra_aplicavel) ... ok
+test_base_and_executable (test_runtime_check.RuntimeCheckTests.test_base_and_executable) ... ok
+test_missing_dependency_fails_closed (test_runtime_check.RuntimeCheckTests.test_missing_dependency_fails_closed) ... ok
+test_no_inline_python_in_windows_scripts (test_runtime_check.RuntimeCheckTests.test_no_inline_python_in_windows_scripts) ... ok
+test_real_imports_from_directory_with_spaces (test_runtime_check.RuntimeCheckTests.test_real_imports_from_directory_with_spaces) ... ok
+test_unsupported_runtime (test_runtime_check.RuntimeCheckTests.test_unsupported_runtime) ... ok
+test_all_scenarios (test_tutorial.TutorialTests.test_all_scenarios) ... ok
+test_detection_not_hardcoded (test_tutorial.TutorialTests.test_detection_not_hardcoded) ... ok
+test_unknown (test_tutorial.TutorialTests.test_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 58 tests in 3.303s
+
+OK

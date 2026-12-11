@@ -5,6 +5,7 @@ from pathlib import Path
 from fabrica import run, Memory
 import cognicao31 as c31
 import tutorial
+from runtime_policy import safe_export, atomic_json, lab_controls
 
 BG='#14121d'; PANEL='#201d2c'; CARD='#292536'; INK='#f5f2fa'; MUTED='#bcb4cd'; GOLD='#eac47b'; VIOLET='#b6a0e8'; GREEN='#81dfb6'; BORDER='#3b344a'
 APP_ID='Douglas.Cavasso.MMC.Desktop'
@@ -13,16 +14,19 @@ def windows_identity():
     if sys.platform=='win32':
         import ctypes
         result=ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(APP_ID)
-        if result != 0: raise OSError(f'Não foi possível configurar AppUserModelID: {result}')
+        if result != 0: return False
+    return True
 
 class App(tk.Tk):
-    def __init__(self):
-        windows_identity();super().__init__();self.title('Fábrica de Metacognição | MMC 31.2');self.geometry('1190x780');self.minsize(900,650);self.configure(bg=BG)
+    def __init__(self,memory_path=None):
+        windows_identity();super().__init__();self.title('Fábrica de Metacognição | MMC 31.3');self.geometry('1190x780');self.minsize(900,650);self.configure(bg=BG)
         self.sources=[];self.q=queue.Queue();self.result=None;self.lab_report=None;self.lab_temp=None;self.lab_files=[];self.lab_key=None;self.busy=False;self.pages={};self.nav={};self.buttons=[]
         self.asset_dir=Path(getattr(sys,'_MEIPASS',Path(__file__).resolve().parent.parent))/'assets'
         self.icon_img=tk.PhotoImage(file=str(self.asset_dir/'logo.png'));self.iconphoto(True,self.icon_img)
-        if sys.platform=='win32':self.iconbitmap(default=str(self.asset_dir/'mmc.ico'))
-        self.db=Path.home()/'.mmc29'/'memoria.sqlite';self.db.parent.mkdir(exist_ok=True)
+        if sys.platform=='win32':
+            try:self.iconbitmap(default=str(self.asset_dir/'mmc.ico'))
+            except tk.TclError:pass
+        self.db=Path(memory_path) if memory_path else Path.home()/'.mmc29'/'memoria.sqlite';self.db.parent.mkdir(parents=True,exist_ok=True)
         st=ttk.Style(self);st.theme_use('clam');st.configure('.',background=PANEL,foreground=INK,fieldbackground=CARD,font=('Segoe UI',10));st.configure('TButton',padding=(10,8),bordercolor=BORDER,lightcolor=BORDER,darkcolor=BORDER,background=CARD);st.map('TButton',background=[('active','#624886'),('disabled','#30263e')]);st.configure('Gold.TButton',background=GOLD,foreground=BG,font=('Segoe UI',10,'bold'));st.map('Gold.TButton',background=[('active','#ffdf94'),('disabled','#51455c')]);st.configure('TNotebook',background=BG,borderwidth=0,bordercolor=BORDER,lightcolor=BORDER,darkcolor=BORDER);st.configure('TNotebook.Tab',padding=(16,8),bordercolor=BORDER,lightcolor=BORDER,darkcolor=BORDER);st.map('TNotebook.Tab',background=[('selected',CARD),('active','#40354e')],foreground=[('selected',GOLD)]);st.configure('Treeview',rowheight=30,background=CARD,fieldbackground=CARD);st.configure('Treeview.Heading',foreground=GOLD);st.configure('TCombobox',fieldbackground=CARD,foreground=INK);st.map('TCombobox',fieldbackground=[('readonly',CARD)],foreground=[('readonly',INK)]);st.configure('TProgressbar',background=GOLD,troughcolor=CARD)
         # Two optional top-level modes; the real workspace is always the startup page.
         header=tk.Frame(self,bg=PANEL,highlightbackground=BORDER,highlightthickness=1);header.pack(fill='x',side='top')
@@ -32,7 +36,7 @@ class App(tk.Tk):
         tk.Label(brand,image=self.brand_img,bg=PANEL).pack(side='left',padx=(0,12))
         title=tk.Frame(brand,bg=PANEL);title.pack(side='left')
         self.label(title,'Fábrica de Metacognição',16,INK,PANEL,True).pack(anchor='w')
-        self.label(title,'MMC 31.2  /  Análise e memória local',9,MUTED,PANEL).pack(anchor='w')
+        self.label(title,'MMC 31.3  /  Análise e memória local',9,MUTED,PANEL).pack(anchor='w')
         actions=tk.Frame(header,bg=PANEL);actions.pack(side='right',padx=16,pady=12)
         self.nav['help']=self.button(actions,'Como funciona',lambda:self.page('help'));self.nav['help'].pack(side='left',padx=4)
         self.nav['lab']=self.button(actions,'Modo aula',lambda:self.page('lab'));self.nav['lab'].pack(side='left',padx=4)
@@ -59,8 +63,12 @@ class App(tk.Tk):
         self.pages[k].pack(fill='both',expand=True)
         self.current_page=k
         for name,b in self.nav.items():b.configure(style='Gold.TButton' if name==k else 'TButton')
-        if k=='work':self.back.pack_forget()
-        else:self.back.pack(side='left',padx=(10,0))
+        if k=='work':
+            self.back.pack_forget()
+            for b in self.nav.values():b.pack(side='left',padx=4)
+        else:
+            for b in self.nav.values():b.pack_forget()
+            self.back.pack(side='left',padx=4)
         self.mode_status.set({'work':'PROGRAMA','help':'GUIA OPCIONAL','lab':'AULA • MEMÓRIA ISOLADA'}[k])
     def help(self):
         p=self.pages['help'];self.title_block(p,'GUIA PARA INICIANTES','Como funciona?','Em linguagem simples, sem exigir conhecimento de programação.')
@@ -75,26 +83,27 @@ class App(tk.Tk):
         if self.lab_temp:self.lab_temp.cleanup();self.lab_temp=None
         self.lab_key=next(k for k,v in tutorial.SCENARIOS.items() if v[0]==self.lab_choice.get());self.lab_files=[];self.lab_report=None;self.lab_note.set('');self.lab_hint.configure(text=tutorial.SCENARIOS[self.lab_key][1]);self.lab_step.set('ETAPA 1 DE 3 · Gere os arquivos fictícios.');self.progress['value']=0;self.prepare_b.configure(state='normal');self.run_b.configure(state='disabled');self.check_b.configure(state='disabled');self.lab_save_b.configure(state='disabled');self.put(self.lab_text,'O QUE DEVE ACONTECER\n'+tutorial.SCENARIOS[self.lab_key][2]+'\n\nClique em Gerar arquivos. Nenhum dado real será necessário.')
     def prepare(self):
+        if self.busy:return
         self.lab_select()
         try:
             self.lab_temp=tempfile.TemporaryDirectory(prefix='mmc-beta-');self.lab_files=tutorial.generate(self.lab_key,Path(self.lab_temp.name)/'fontes');self.lab_step.set('ETAPA 2 DE 3 · Execute o motor real.');self.progress['value']=1;self.run_b.configure(state='normal');self.put(self.lab_text,'ARQUIVOS GERADOS\n'+'\n'.join(f'• {f.name} ({f.stat().st_size} bytes)' for f in self.lab_files)+'\n\nClique em Executar teste. Os arquivos serão analisados e guardados em uma memória temporária.')
         except Exception as e:messagebox.showerror('Não foi possível gerar cenário',str(e))
     def run_lab(self):
         if self.busy or not self.lab_files:return
-        k=self.lab_key;files=list(self.lab_files);db=Path(self.lab_temp.name)/'laboratorio.sqlite';self.lab_report=None;self.set_busy(True);self.lab_step.set('Executando análise real…');self.put(self.lab_text,'Executando motor local. Os resultados aparecerão aqui.')
+        k=self.lab_key;files=list(self.lab_files);db=Path(self.lab_temp.name)/'laboratorio.sqlite';self.lab_report=None;self.progress['value']=1;self.set_busy(True);self.lab_step.set('Executando análise real…');self.put(self.lab_text,'Executando motor local. Os resultados aparecerão aqui.')
         def job():
             try:self.q.put(('lab',True,tutorial.execute(k,files,db)))
             except Exception as e:self.q.put(('lab',False,str(e)))
         threading.Thread(target=job,daemon=True).start()
     def validate_lab(self):
         r=self.lab_report
-        if not r:return
+        if self.busy or not r:return
         self.lab_step.set('ETAPA 3 DE 3 · '+('APROVADO' if r['aprovado'] else 'REPROVADO — revise os critérios'));self.progress['value']=3
         lines=[r['titulo'],'RESULTADO: '+('APROVADO' if r['aprovado'] else 'REPROVADO'),'Esperado: '+r['esperado'],'']
         for c in r['verificacoes']:lines.append(('PASSOU' if c['aprovado'] else 'FALHOU')+' — '+c['teste']+'\nObservado: '+json.dumps(c['observado'],ensure_ascii=False)[:1500]+'\n')
         lines+=['Agora registre sua observação e exporte o relatório para o desenvolvedor.','A aprovação é deste cenário, não de todo o programa.'];self.put(self.lab_text,'\n'.join(lines));self.lab_save_b.configure(state='normal')
     def save_lab(self):
-        if self.lab_report:self.write({**self.lab_report,'observacao_beta':self.lab_note.get()})
+        if lab_controls(self.busy,self.lab_files,self.lab_report,self.progress['value'])['export']:self.write({**self.lab_report,'observacao_beta':self.lab_note.get()})
     def workspace(self):
         p=self.pages['work'];self.title_block(p,'AMBIENTE DE TRABALHO  /  MMC','Análise de dados e memória','Investigue arquivos, grafos e bancos locais. Consulte evidências, métodos e conhecimentos registrados.')
         summary=tk.Frame(p,bg=BG);summary.pack(fill='x',pady=(0,8));summary.columnconfigure((0,1,2),weight=1,uniform='metrics')
@@ -105,10 +114,9 @@ class App(tk.Tk):
             tk.Label(tile,textvariable=var,bg=PANEL,fg=GOLD,font=('Segoe UI',19,'bold'),anchor='w').pack(fill='x',padx=13)
             self.label(tile,desc,9,MUTED,PANEL).pack(anchor='w',padx=13,pady=(0,5))
         controls=tk.Frame(p,bg=PANEL,highlightbackground=BORDER,highlightthickness=1);controls.pack(fill='x')
-        self.label(controls,'FONTES E EXECUÇÃO',9,MUTED,PANEL,True).grid(row=0,column=0,columnspan=4,sticky='w',padx=10,pady=(6,0))
-        self.label(controls,'EXPORTAÇÃO',9,MUTED,PANEL,True).grid(row=0,column=4,columnspan=2,sticky='w',padx=10,pady=(6,0))
+        self.label(controls,'FONTES E EXECUÇÃO  ·  EXPORTAÇÃO',9,MUTED,PANEL,True).grid(row=0,column=0,columnspan=3,sticky='w',padx=10,pady=(6,0))
         for i,(label,cmd) in enumerate([('Adicionar arquivos',self.files),('Adicionar pasta',self.folder),('Limpar seleção',self.clear),('Analisar',self.start),('Exportar relatório',self.save),('Exportar memória',self.export)]):
-            b=self.button(controls,label,cmd,i==3);b.grid(row=1,column=i,sticky='ew',padx=5,pady=(6,10));controls.columnconfigure(i,weight=1);self.buttons.append(b)
+            b=self.button(controls,label,cmd,i==3);b.grid(row=1+i//3,column=i%3,sticky='ew',padx=6,pady=4);controls.columnconfigure(i%3,weight=1,uniform='commands');self.buttons.append(b)
         self.nb=ttk.Notebook(p);self.nb.pack(fill='both',expand=True,pady=10);f=ttk.Frame(self.nb);self.nb.add(f,text='Fontes');self.label(f,'Arquivos e pastas a processar',11,INK,PANEL,True).pack(anchor='w',padx=12,pady=(10,2));self.label(f,'Adicione fontes usando os comandos acima e clique em Analisar.',10,MUTED,PANEL).pack(anchor='w',padx=12,pady=(0,5));scroll=ttk.Scrollbar(f);scroll.pack(side='right',fill='y');self.list=tk.Listbox(f,bg=CARD,fg=INK,selectbackground='#73559b',yscrollcommand=scroll.set,relief='flat',highlightthickness=0,font=('Segoe UI',10),activestyle='none');self.list.pack(fill='both',expand=True,padx=8,pady=8);scroll.configure(command=self.list.yview)
         f=ttk.Frame(self.nb);self.diagnosis_tab=f;self.nb.add(f,text='Diagnóstico');self.tree=ttk.Treeview(f,columns=('modal','estado','bytes'),show='tree headings');
         for k,title,w in [('#0','Fonte',205),('modal','Modalidade',95),('estado','Estado',115),('bytes','Bytes',75)]:self.tree.heading(k,text=title);self.tree.column(k,width=w,minwidth=50)
@@ -117,8 +125,9 @@ class App(tk.Tk):
     def set_busy(self,busy):
         self.busy=busy
         for b in self.buttons+[self.search_b,self.prepare_b]:b.configure(state='disabled' if busy else 'normal')
-        self.combo.configure(state='disabled' if busy else 'readonly');self.run_b.configure(state='disabled' if busy or not self.lab_files else 'normal');self.check_b.configure(state='disabled' if busy or not self.lab_report else 'normal')
-        self.lab_save_b.configure(state='normal' if not busy and self.lab_report and self.progress['value']==3 else 'disabled')
+        state=lab_controls(busy,self.lab_files,self.lab_report,self.progress['value'])
+        self.combo.configure(state='disabled' if busy else 'readonly')
+        for b,k in [(self.prepare_b,'prepare'),(self.run_b,'run'),(self.check_b,'validate'),(self.lab_save_b,'export')]:b.configure(state='normal' if state[k] else 'disabled')
     def show_memory(self,data):self.put(self.mem_text,json.dumps(data,ensure_ascii=False,indent=2))
     def search(self):
         try:
@@ -127,12 +136,15 @@ class App(tk.Tk):
             finally:m.close()
         except Exception as exc:messagebox.showerror('Busca',str(exc))
     def add(self,paths):
+        if self.busy:return
         for p in paths:
             if p and p not in self.sources:self.sources.append(p);self.list.insert('end',p)
         self.source_count.set(str(len(self.sources)));self.nb.select(0)
     def files(self):self.add(filedialog.askopenfilenames())
     def folder(self):self.add([filedialog.askdirectory()])
-    def clear(self):self.sources.clear();self.list.delete(0,'end');self.source_count.set('0')
+    def clear(self):
+        if self.busy:return
+        self.sources.clear();self.list.delete(0,'end');self.source_count.set('0')
     def start(self):
         if self.busy:return
         if not self.sources:messagebox.showinfo('Fontes','Selecione arquivos ou pasta.');return
@@ -154,12 +166,16 @@ class App(tk.Tk):
                 self.put(self.text,json.dumps(r,ensure_ascii=False,indent=2));self.nb.select(self.diagnosis_tab);self.status.set(f"{r['fontes']} fontes • {r['conteudos_unicos']} conteúdos únicos • {len(r['diagnosticos'])} apontamentos")
             else:self.status.set('Falha na análise');messagebox.showerror('Erro',r)
         except queue.Empty:pass
-        self.after(100,self.poll)
+        except Exception as e:
+            self.set_busy(False);self.status.set('Falha ao apresentar resultado');messagebox.showerror('Erro',str(e))
+        finally:self.after(100,self.poll)
     def write(self,data):
         dest=filedialog.asksaveasfilename(defaultextension='.json',filetypes=[('JSON','*.json')]);
         if dest:
-            try:Path(dest).write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8');self.status.set('Relatório exportado com sucesso.')
-            except OSError as e:messagebox.showerror('Erro',str(e))
+            try:
+                if not safe_export(dest,self.db,self.sources+self.lab_files):raise ValueError('Escolha um destino fora das fontes e da base de memória.')
+                atomic_json(dest,data);self.status.set('Relatório exportado com sucesso.')
+            except (OSError,ValueError,TypeError) as e:messagebox.showerror('Erro',str(e))
     def save(self):
         if self.result is not None:self.write(self.result)
         else:messagebox.showinfo('Relatório','Faça uma análise primeiro.')

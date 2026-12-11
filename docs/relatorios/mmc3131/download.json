@@ -1,0 +1,8 @@
+{
+  ciclos_solicitados: 100000,
+  ciclos_concluidos: 100000,
+  por_perfil: { platform: 100000, release: 100000, repository: 100000 },
+  execucoes_aprovadas: 300000,
+  falhas: [],
+  metodo: 'funções JS reais; sem download ou OS simulado'
+}

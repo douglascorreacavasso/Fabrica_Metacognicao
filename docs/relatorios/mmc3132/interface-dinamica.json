@@ -1,0 +1,8 @@
+{
+  "transicoes_completas": 100,
+  "alternancias_de_modo": 400,
+  "redimensionamento": true,
+  "reexecucao_da_aula": true,
+  "sessao_preservada": true,
+  "platform": "linux"
+}

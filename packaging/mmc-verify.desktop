@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Verificar instalação MMC
+Exec=/usr/bin/mmc --verify-install
+Icon=mmc
+Terminal=false
+Categories=Science;Utility;

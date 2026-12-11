@@ -3,6 +3,9 @@ import argparse
 import json
 import sys
 import tempfile
+import multiprocessing
+import platform
+import traceback
 from pathlib import Path
 
 
@@ -35,8 +38,7 @@ def smoke(report):
     from interface import App
     import time
     with tempfile.TemporaryDirectory() as td:
-        ui = App(); ui.withdraw(); ui.update_idletasks()
-        ui.db = Path(td) / 'real.sqlite'
+        ui = App(memory_path=Path(td) / 'real.sqlite'); ui.withdraw(); ui.update_idletasks()
         source = Path(td) / 'real.txt'; source.write_text('energia solar', encoding='utf-8')
         assert ui.current_page == 'work' and not ui.back.winfo_manager()
         ui.add([str(source)]); ui.start()
@@ -60,18 +62,41 @@ def smoke(report):
         ui.nav['lab'].invoke(); assert ui.progress['value'] == 3
         ui.back.invoke(); ui.clear(); assert ui.source_count.get() == '0'
         ui.close()
-    Path(report).write_text(json.dumps({'ok': True, 'cenarios': len(cases), 'verificacoes': sum(len(r['verificacoes']) for r in cases.values()), 'interface': True, 'navegacao_e_preservacao': True, 'platform': sys.platform, 'numpy': numpy.__version__, 'opencv': cv2.__version__, 'soundfile': soundfile.__version__}), encoding='utf-8')
+    Path(report).write_text(json.dumps({'ok': True, 'cenarios': len(cases), 'verificacoes': sum(len(r['verificacoes']) for r in cases.values()), 'interface': True, 'navegacao_e_preservacao': True, 'platform': sys.platform, 'machine':platform.machine(), 'version':'31.3.3', 'numpy': numpy.__version__, 'opencv': cv2.__version__, 'soundfile': soundfile.__version__}), encoding='utf-8')
 
 
 def main():
+    multiprocessing.freeze_support()
     parser = argparse.ArgumentParser()
-    parser.add_argument('--self-test', metavar='REPORT_JSON')
+    group=parser.add_mutually_exclusive_group()
+    group.add_argument('--self-test', metavar='REPORT_JSON')
+    group.add_argument('--verify-install',action='store_true')
     args = parser.parse_args()
     if args.self_test:
         smoke(args.self_test)
+    elif args.verify_install:
+        import tkinter as tk
+        from tkinter import messagebox
+        report=Path.home()/'.mmc29'/'verificacao-instalacao.json'
+        report.parent.mkdir(parents=True,exist_ok=True)
+        report.unlink(missing_ok=True)
+        smoke(report)
+        root=tk.Tk();root.withdraw();messagebox.showinfo('Instalação verificada',f'Os nove cenários e a navegação passaram. Relatório: {report}');root.destroy()
     else:
         from interface import App
         App().mainloop()
 
 if __name__ == '__main__':
-    main()
+    try:main()
+    except Exception:
+        log=Path.home()/'.mmc29'/'startup-error.log'
+        try:
+            log.parent.mkdir(exist_ok=True);log.write_text(traceback.format_exc(),encoding='utf-8')
+        except OSError:pass
+        if '--self-test' not in sys.argv:
+            try:
+                import tkinter as tk
+                from tkinter import messagebox
+                root=tk.Tk();root.withdraw();messagebox.showerror('MMC — erro de inicialização',f'Não foi possível abrir. Consulte {log}');root.destroy()
+            except Exception:pass
+        raise
