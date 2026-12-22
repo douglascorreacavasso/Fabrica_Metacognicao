@@ -145,6 +145,19 @@ class Memory:
         cog.feedback(self.db,modalidade,metodo,util,nota)
     def export(self):
         return {'mmc31_evidencias_pagina':c31.export(self.db),'evolucao':evo.export(self.db),'schema':'mmc29.perfil.v1','conhecimentos_promovidos':[],'feedback_metodos':[dict(zip(('modalidade','metodo','util','nota','instante'),r)) for r in self.db.execute('SELECT modalidade,metodo,util,nota,instante FROM feedback_metodos ORDER BY id')],'observacoes':[json.loads(r[0]) for r in self.db.execute('SELECT perfil FROM analises ORDER BY id')]}
+    def laboratorio_confiabilidade(self, pedido):
+        import confiabilidade_contextual as cc
+        if not isinstance(pedido,dict) or pedido.get('laboratorio') is not True:
+            raise ValueError('Use apenas o laboratório explícito')
+        acao=pedido.get('acao')
+        if acao not in ('registrar','congelar','consultar'):
+            raise ValueError('Ação de laboratório inválida')
+        with self.db:
+            cc.setup(self.db)
+            if acao=='registrar':return {'feedback_id':cc.register(self.db,pedido)}
+            if acao=='congelar':return {'versao':cc.freeze(self.db,pedido.get('pai'),pedido.get('reservadas',[]))}
+            return cc.advise(self.db,pedido,pedido.get('versao'))
+
     def close(self): self.db.close()
 def aggregate(rows):
     counts=Counter(r['modalidade'] for r in rows); states=Counter(r['estado'] for r in rows); hashes=Counter(r['sha256'] for r in rows); issues=[]
@@ -174,8 +187,14 @@ def run(paths,db):
         return result
     finally: mem.close()
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('fontes',nargs='*');ap.add_argument('--db',default='memoria_mmc29.sqlite');ap.add_argument('--saida',default='relatorio_mmc29.json');ap.add_argument('--exportar',action='store_true');ap.add_argument('--feedback',nargs=3,metavar=('MODALIDADE','METODO','UTIL_0_OU_1'));ap.add_argument('--nota',default='');ap.add_argument('--buscar');ap.add_argument('--entidade');ap.add_argument('--pagina-evidencias',action='store_true');ap.add_argument('--apos',default='');a=ap.parse_args()
-    if a.buscar is not None or a.entidade is not None or a.pagina_evidencias:
+    ap=argparse.ArgumentParser();ap.add_argument('fontes',nargs='*');ap.add_argument('--db',default='memoria_mmc29.sqlite');ap.add_argument('--saida',default='relatorio_mmc29.json');ap.add_argument('--exportar',action='store_true');ap.add_argument('--feedback',nargs=3,metavar=('MODALIDADE','METODO','UTIL_0_OU_1'));ap.add_argument('--nota',default='');ap.add_argument('--buscar');ap.add_argument('--entidade');ap.add_argument('--pagina-evidencias',action='store_true');ap.add_argument('--apos',default='');ap.add_argument('--lab-confiabilidade');a=ap.parse_args()
+    if a.lab_confiabilidade is not None:
+        with Path(a.lab_confiabilidade).open('rb') as stream: payload=stream.read(32_769)
+        if len(payload)>32_768:ap.error('Pedido de laboratório acima do limite')
+        mem=Memory(a.db)
+        try:r=mem.laboratorio_confiabilidade(json.loads(payload))
+        finally:mem.close()
+    elif a.buscar is not None or a.entidade is not None or a.pagina_evidencias:
         mem=Memory(a.db)
         try:
             if a.buscar is not None:r={'resultados':c31.retrieve(mem.db,a.buscar)}

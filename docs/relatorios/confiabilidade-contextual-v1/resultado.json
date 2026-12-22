@@ -1,0 +1,353 @@
+{
+  "treino_familias": 6,
+  "treino_casos": 72,
+  "holdout_familias": 4,
+  "holdout_casos": 32,
+  "corpo_versionado": "c317a0f6ddce66df2ad167ad48d4187b94304520ca8cf02d815e2f82869cd9a5",
+  "segunda_versao": "6c7ecb426d23da7786ebb9cd5b122e6d279fa0e4f18b5a0a6fba2d926e089594",
+  "baseline": {
+    "cobertura": 0.5,
+    "aceitos": 16,
+    "falhas_aceitas": 6,
+    "risco_seletivo": 0.375
+  },
+  "candidato": {
+    "cobertura": 0.25,
+    "aceitos": 8,
+    "falhas_aceitas": 2,
+    "risco_seletivo": 0.25
+  },
+  "brier": {
+    "confiabilidade": 0.2396364311225,
+    "confianca_nativa": 0.09353078707034805,
+    "beta_sem_contexto": 0.2475
+  },
+  "baseline_nativo_mesma_cobertura": {
+    "aceitos": 8,
+    "falhas_aceitas": 0
+  },
+  "feedback_versionado": true,
+  "fontes_sinteticas": true,
+  "linhas": [
+    {
+      "familia": "manual_g",
+      "estrategia": "mre_curta",
+      "real": true,
+      "confianca_nativa": 0.6988057880877978,
+      "beta_sem_contexto": 0.35,
+      "confiabilidade": 0.375,
+      "aceita": false,
+      "regra_aceita": false
+    },
+    {
+      "familia": "manual_g",
+      "estrategia": "mre_longa",
+      "real": true,
+      "confianca_nativa": 0.6988057880877978,
+      "beta_sem_contexto": 0.85,
+      "confiabilidade": 0.625,
+      "aceita": false,
+      "regra_aceita": false
+    },
+    {
+      "familia": "manual_g",
+      "estrategia": "mre_curta",
+      "real": true,
+      "confianca_nativa": 0.7693068177450372,
+      "beta_sem_contexto": 0.35,
+      "confiabilidade": 0.375,
+      "aceita": false,
+      "regra_aceita": false
+    },
+    {
+      "familia": "manual_g",
+      "estrategia": "mre_longa",
+      "real": true,
+      "confianca_nativa": 0.7693068177450372,
+      "beta_sem_contexto": 0.85,
+      "confiabilidade": 0.625,
+      "aceita": false,
+      "regra_aceita": false
+    },
+    {
+      "familia": "manual_g",
+      "estrategia": "mre_curta",
+      "real": true,
+      "confianca_nativa": 0.9030280321355949,
+      "beta_sem_contexto": 0.35,
+      "confiabilidade": 0.357143,
+      "aceita": false,
+      "regra_aceita": true
+    },
+    {
+      "familia": "manual_g",
+      "estrategia": "mre_longa",
+      "real": true,
+      "confianca_nativa": 0.9030280321355949,
+      "beta_sem_contexto": 0.85,
+      "confiabilidade": 0.928571,
+      "aceita": true,
+      "regra_aceita": true
+    },
+    {
+      "familia": "manual_g",
+      "estrategia": "mre_curta",
+      "real": true,
+      "confianca_nativa": 0.9431117616538984,
+      "beta_sem_contexto": 0.35,
+      "confiabilidade": 0.357143,
+      "aceita": false,
+      "regra_aceita": true
+    },
+    {
+      "familia": "manual_g",
+      "estrategia": "mre_longa",
+      "real": true,
+      "confianca_nativa": 0.9431117616538984,
+      "beta_sem_contexto": 0.85,
+      "confiabilidade": 0.928571,
+      "aceita": true,
+      "regra_aceita": true
+    },
+    {
+      "familia": "manual_h",
+      "estrategia": "mre_curta",
+      "real": false,
+      "confianca_nativa": 0.621160700522487,
+      "beta_sem_contexto": 0.35,
+      "confiabilidade": 0.375,
+      "aceita": false,
+      "regra_aceita": false
+    },
+    {
+      "familia": "manual_h",
+      "estrategia": "mre_longa",
+      "real": false,
+      "confianca_nativa": 0.621160700522487,
+      "beta_sem_contexto": 0.85,
+      "confiabilidade": 0.625,
+      "aceita": false,
+      "regra_aceita": false
+    },
+    {
+      "familia": "manual_h",
+      "estrategia": "mre_curta",
+      "real": true,
+      "confianca_nativa": 0.7693068177450372,
+      "beta_sem_contexto": 0.35,
+      "confiabilidade": 0.375,
+      "aceita": false,
+      "regra_aceita": false
+    },
+    {
+      "familia": "manual_h",
+      "estrategia": "mre_longa",
+      "real": true,
+      "confianca_nativa": 0.7693068177450372,
+      "beta_sem_contexto": 0.85,
+      "confiabilidade": 0.625,
+      "aceita": false,
+      "regra_aceita": false
+    },
+    {
+      "familia": "manual_h",
+      "estrategia": "mre_curta",
+      "real": true,
+      "confianca_nativa": 0.9030280321355949,
+      "beta_sem_contexto": 0.35,
+      "confiabilidade": 0.357143,
+      "aceita": false,
+      "regra_aceita": true
+    },
+    {
+      "familia": "manual_h",
+      "estrategia": "mre_longa",
+      "real": true,
+      "confianca_nativa": 0.9030280321355949,
+      "beta_sem_contexto": 0.85,
+      "confiabilidade": 0.928571,
+      "aceita": true,
+      "regra_aceita": true
+    },
+    {
+      "familia": "manual_h",
+      "estrategia": "mre_curta",
+      "real": true,
+      "confianca_nativa": 0.9431117616538984,
+      "beta_sem_contexto": 0.35,
+      "confiabilidade": 0.357143,
+      "aceita": false,
+      "regra_aceita": true
+    },
+    {
+      "familia": "manual_h",
+      "estrategia": "mre_longa",
+      "real": true,
+      "confianca_nativa": 0.9431117616538984,
+      "beta_sem_contexto": 0.85,
+      "confiabilidade": 0.928571,
+      "aceita": true,
+      "regra_aceita": true
+    },
+    {
+      "familia": "manual_i",
+      "estrategia": "mre_curta",
+      "real": false,
+      "confianca_nativa": 0.0,
+      "beta_sem_contexto": 0.35,
+      "confiabilidade": 0.375,
+      "aceita": false,
+      "regra_aceita": false
+    },
+    {
+      "familia": "manual_i",
+      "estrategia": "mre_longa",
+      "real": true,
+      "confianca_nativa": 0.6988057880877978,
+      "beta_sem_contexto": 0.85,
+      "confiabilidade": 0.625,
+      "aceita": false,
+      "regra_aceita": false
+    },
+    {
+      "familia": "manual_i",
+      "estrategia": "mre_curta",
+      "real": false,
+      "confianca_nativa": 0.5594958674509362,
+      "beta_sem_contexto": 0.35,
+      "confiabilidade": 0.375,
+      "aceita": false,
+      "regra_aceita": false
+    },
+    {
+      "familia": "manual_i",
+      "estrategia": "mre_longa",
+      "real": true,
+      "confianca_nativa": 0.7693068177450372,
+      "beta_sem_contexto": 0.85,
+      "confiabilidade": 0.625,
+      "aceita": false,
+      "regra_aceita": false
+    },
+    {
+      "familia": "manual_i",
+      "estrategia": "mre_curta",
+      "real": false,
+      "confianca_nativa": 0.541816819281357,
+      "beta_sem_contexto": 0.35,
+      "confiabilidade": 0.357143,
+      "aceita": false,
+      "regra_aceita": true
+    },
+    {
+      "familia": "manual_i",
+      "estrategia": "mre_longa",
+      "real": true,
+      "confianca_nativa": 0.9030280321355949,
+      "beta_sem_contexto": 0.85,
+      "confiabilidade": 0.928571,
+      "aceita": true,
+      "regra_aceita": true
+    },
+    {
+      "familia": "manual_i",
+      "estrategia": "mre_curta",
+      "real": false,
+      "confianca_nativa": 0.0,
+      "beta_sem_contexto": 0.35,
+      "confiabilidade": 0.357143,
+      "aceita": false,
+      "regra_aceita": true
+    },
+    {
+      "familia": "manual_i",
+      "estrategia": "mre_longa",
+      "real": true,
+      "confianca_nativa": 0.9431117616538984,
+      "beta_sem_contexto": 0.85,
+      "confiabilidade": 0.928571,
+      "aceita": true,
+      "regra_aceita": true
+    },
+    {
+      "familia": "manual_j",
+      "estrategia": "mre_curta",
+      "real": false,
+      "confianca_nativa": 0.3105803502612435,
+      "beta_sem_contexto": 0.35,
+      "confiabilidade": 0.375,
+      "aceita": false,
+      "regra_aceita": false
+    },
+    {
+      "familia": "manual_j",
+      "estrategia": "mre_longa",
+      "real": false,
+      "confianca_nativa": 0.3105803502612435,
+      "beta_sem_contexto": 0.85,
+      "confiabilidade": 0.625,
+      "aceita": false,
+      "regra_aceita": false
+    },
+    {
+      "familia": "manual_j",
+      "estrategia": "mre_curta",
+      "real": false,
+      "confianca_nativa": 0.0,
+      "beta_sem_contexto": 0.35,
+      "confiabilidade": 0.375,
+      "aceita": false,
+      "regra_aceita": false
+    },
+    {
+      "familia": "manual_j",
+      "estrategia": "mre_longa",
+      "real": false,
+      "confianca_nativa": 0.4196219005882021,
+      "beta_sem_contexto": 0.85,
+      "confiabilidade": 0.625,
+      "aceita": false,
+      "regra_aceita": false
+    },
+    {
+      "familia": "manual_j",
+      "estrategia": "mre_curta",
+      "real": false,
+      "confianca_nativa": 0.0,
+      "beta_sem_contexto": 0.35,
+      "confiabilidade": 0.357143,
+      "aceita": false,
+      "regra_aceita": true
+    },
+    {
+      "familia": "manual_j",
+      "estrategia": "mre_longa",
+      "real": false,
+      "confianca_nativa": 0.541816819281357,
+      "beta_sem_contexto": 0.85,
+      "confiabilidade": 0.928571,
+      "aceita": true,
+      "regra_aceita": true
+    },
+    {
+      "familia": "manual_j",
+      "estrategia": "mre_curta",
+      "real": false,
+      "confianca_nativa": 0.0,
+      "beta_sem_contexto": 0.35,
+      "confiabilidade": 0.357143,
+      "aceita": false,
+      "regra_aceita": true
+    },
+    {
+      "familia": "manual_j",
+      "estrategia": "mre_longa",
+      "real": false,
+      "confianca_nativa": 0.5921864549919827,
+      "beta_sem_contexto": 0.85,
+      "confiabilidade": 0.928571,
+      "aceita": true,
+      "regra_aceita": true
+    }
+  ]
+}
