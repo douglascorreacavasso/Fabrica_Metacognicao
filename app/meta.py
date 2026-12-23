@@ -25,6 +25,8 @@ import numpy as np
 import mfo
 import mre
 import mrc
+from calibracao_seletiva import (LIMIAR_CONFIANCA, beta_binomial_tail, fingerprint,
+    probabilidade, metricas)
 
 BRACOS = {
     'mfo': [{'tol_abs': 0.05, 'max_nos': 7}, {'tol_abs': 0.5, 'max_nos': 7}, {'tol_abs': 0.05, 'max_nos': 5}, {'tol_abs': 1.0, 'max_nos': 5}],
@@ -44,6 +46,8 @@ class Metacognicao:
                     'contagem': {'tarefas': 0, 'transferencias': 0, 'buscas': 0, 'nao_sei': 0}}
         if self.caminho and self.caminho.exists():
             self.exp = json.loads(self.caminho.read_text(encoding='utf-8'))
+        # Migração aditiva: preserva versão/hipóteses/rótulos/counters legados.
+        self.exp.setdefault('calibracao_seletiva_v1', [])
 
     # ------------------------------------------------------------------ persistência
     def salvar(self):
@@ -162,22 +166,28 @@ class Metacognicao:
             grupos.setdefault(k, {})[json.dumps(b, sort_keys=True, allow_nan=False)] = (a,b)
         conflitos = sum(len(v)>1 for v in grupos.values())
         unicos = [next(iter(v.values())) for v in grupos.values() if len(v)==1]
+        unicos.sort(key=lambda p: json.dumps(p,sort_keys=True,allow_nan=False,ensure_ascii=False))
+        origem_id,dados_id = fingerprint(motor,origem,unicos)
         random.Random(semente).shuffle(unicos)
         n = len(unicos)
         rel.update({'entradas_distintas': n, 'entradas_conflitantes': conflitos})
         def concluir(h, estado, **extras):
+            if estado == 'nao_sei':
+                self.exp['contagem']['nao_sei'] += 1
+                if 'confirmou_prova' not in extras:
+                    j=self.exp['calibracao_seletiva_v1']
+                    j.append(dict(motor=motor,origem_id=origem_id,dados_id=dados_id,
+                        bruto=0.0,p=0.0,confirmou=None,aceitou=False,preaceitou=False,metodo='sem_prova'))
+                    self.exp['calibracao_seletiva_v1']=j[-5000:]
             rel.update(estado=estado, s=round(time.perf_counter()-t0,4), **extras)
             self.exp['historico'].append(rel)
             self.exp['historico'] = self.exp['historico'][-5000:]
             return h, rel
         if n < 5:
-            self.exp['contagem']['nao_sei'] += 1
             return concluir(None,'nao_sei', motivo='diversidade insuficiente')
         # Seleção e prova são disjuntas por entrada. O motor possui ainda sua validação interna.
         if n < 12:
-            h = self._rodar(motor, BRACOS[motor][0], unicos, semente)
-            if h and h.estado != 'rejeitado': h.estado = 'candidato'
-            return concluir(h, h.estado if h else 'nao_sei', via='busca', motivo='amostra insuficiente para prova externa')
+            return concluir(None,'nao_sei', motivo='amostra insuficiente para prova externa')
         q = max(3,n//5)
         treino, selecao, prova = unicos[2*q:], unicos[q:2*q], unicos[:q]
         def nota(item, dados):
@@ -208,26 +218,44 @@ class Metacognicao:
             else: v=0.
             self._premiar(motor,j,v)
         if not candidatos:
-            return concluir(None,'nao_sei',via='busca')
+            return concluir(None,'nao_sei',via='busca',motivo='nenhum candidato')
         v,j,item,h = max(candidatos,key=lambda x:x[0])
-        acc = nota(item,prova)
-        conf = self._confianca(v,len(selecao))
-        confirma = acc >= .9 and v>=.9 and not conflitos
-        if motor=='mre': confirma = confirma and all(len({r for _,r in ds})==2 for ds in (treino,selecao,prova))
+        bruto = beta_binomial_tail(round(v*len(selecao)),len(selecao),len(prova))
+        journal = self.exp['calibracao_seletiva_v1']
+        conf,n_cal,metodo = probabilidade(journal,motor,origem_id,dados_id,bruto)
+        # Selection-only gate frozen BEFORE any proof labels are examined.
+        preaceita = conf >= LIMIAR_CONFIANCA and v >= .9 and not conflitos
+        if motor=='mre':
+            preaceita = preaceita and all(len({r for _,r in ds}) == 2 for ds in (treino,selecao))
+        try:
+            acc = nota(item,prova)
+        except (ValueError,TypeError,KeyError,OverflowError):
+            return concluir(None,'nao_sei',motivo='candidato_inaplicavel_na_prova')
+        confirma = acc >= .9 and v >= .9 and not conflitos
+        if motor=='mre':
+            confirma = confirma and all(len({r for _,r in ds}) == 2 for ds in (treino,selecao,prova))
+        aceita = bool(preaceita and confirma)
         self._registrar_previsao(conf,confirma)
-        estado = 'validado_holdout' if confirma else 'candidato'
-        extra = dict(via='biblioteca' if j is None else 'busca', nota_holdout=acc, acerto_selecao=v, confianca=round(conf,3), n_prova=len(prova))
+        journal.append(dict(motor=motor,origem_id=origem_id,dados_id=dados_id,
+            bruto=bruto,p=conf,confirmou=int(confirma),aceitou=aceita,
+            preaceitou=bool(preaceita),n_cal=n_cal,metodo=metodo))
+        self.exp['calibracao_seletiva_v1'] = journal[-5000:]
+        extra=dict(via='biblioteca' if j is None else 'busca',nota_holdout=acc,
+            acerto_selecao=v,confianca=round(conf,3),n_prova=len(prova),
+            confianca_bruta=round(bruto,3),metodo_calibracao=metodo,
+            grupos_calibracao=n_cal,preaceitou=bool(preaceita),confirmou_prova=bool(confirma),
+            limiar_confianca=LIMIAR_CONFIANCA)
+        if not aceita:
+            motivo = 'confianca/qualidade_pre_prova_insuficiente' if not preaceita else 'prova_externa_nao_confirmou'
+            return concluir(None,'nao_sei',motivo=motivo,**extra)
         if h:
-            h.estado=estado
+            h.estado='validado_holdout'
             h.acerto_holdout=acc
-            if confirma: self._guardar(motor,h,origem)
-            return concluir(h,estado,**extra)
-        if confirma:
-            self._guardar_uso(motor,item,origem)
-            self.exp['contagem']['transferencias']+=1
-            return concluir(('biblioteca',item,acc),estado,**extra)
-        self.exp['contagem']['nao_sei']+=1
-        return concluir(None,'nao_sei',**extra)
+            self._guardar(motor,h,origem)
+            return concluir(h,'validado_holdout',**extra)
+        self._guardar_uso(motor,item,origem)
+        self.exp['contagem']['transferencias'] += 1
+        return concluir(('biblioteca',item,acc),'validado_holdout',**extra)
 
     def _guardar_uso(self, motor, item, origem):
         item['usos'] = item.get('usos', 1) + 1
@@ -236,6 +264,7 @@ class Metacognicao:
 
     def resumo(self):
         return {'contagem': self.exp['contagem'], 'calibracao': self.calibracao(),
+                'calibracao_seletiva': metricas(self.exp['calibracao_seletiva_v1']),
                 'melhor_estrategia': {m: max(bs, key=lambda b: b['soma'] / max(1, b['n']))['config'] for m, bs in self.exp['bracos'].items()},
                 'bracos': {m: [{'config': b['config'], 'n': b['n'], 'media': round(b['soma'] / max(1, b['n']), 4)} for b in bs]
                            for m, bs in self.exp['bracos'].items()},

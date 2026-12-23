@@ -1,0 +1,1 @@
+{"n_grupos_calibracao": 20, "n_holdout": 10, "metodo_empirico_usado": 8, "A": {"n": 10, "abstencoes": 2, "cobertura": 0.8, "acerto_dos_aceitos": 1.0, "brier": 0.15002200000000002, "n_com_prova": 10}, "B": {"n": 10, "abstencoes": 2, "cobertura": 0.8, "acerto_dos_aceitos": 1.0, "brier": 0.14789190000000002, "n_com_prova": 10}}
