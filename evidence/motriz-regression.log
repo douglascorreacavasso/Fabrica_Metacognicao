@@ -1,0 +1,19 @@
+test_abstentions_and_errors (test_motriz_confianca.TestBridge.test_abstentions_and_errors) ... ok
+test_no_raw_current_proof (test_motriz_confianca.TestBridge.test_no_raw_current_proof) ... ok
+test_oraculo_interval_veto (test_motriz_confianca.TestBridge.test_oraculo_interval_veto) ... ok
+test_prior_unique_excludes (test_motriz_confianca.TestBridge.test_prior_unique_excludes) ... ok
+test_real_mrc_default_vs_veto (test_motriz_confianca.TestBridge.test_real_mrc_default_vs_veto) ... ok
+test_abstention_undefined_accuracy (test_selective.Tests.test_abstention_undefined_accuracy) ... ok
+test_beta_tail (test_selective.Tests.test_beta_tail) ... ok
+test_calibration_not_optimistic (test_selective.Tests.test_calibration_not_optimistic) ... ok
+test_confirmed_large_real_engine (test_selective.Tests.test_confirmed_large_real_engine) ... ok
+test_conflicts_no_library_write (test_selective.Tests.test_conflicts_no_library_write) ... ok
+test_empirical_calibration_shrinks (test_selective.Tests.test_empirical_calibration_shrinks) ... ok
+test_group_exclusion (test_selective.Tests.test_group_exclusion) ... ok
+test_preserve_legacy (test_selective.Tests.test_preserve_legacy) ... ok
+test_short_and_conflict_abstain (test_selective.Tests.test_short_and_conflict_abstain) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.017s
+
+OK

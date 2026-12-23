@@ -37,9 +37,10 @@ BRACOS = {
 
 
 class Metacognicao:
-    def __init__(self, caminho=None, explorar=0.15, semente=29):
+    def __init__(self, caminho=None, explorar=0.15, semente=29, motriz_confianca=None):
         self.caminho = Path(caminho) if caminho else None
         self.explorar = explorar
+        self.motriz_confianca = motriz_confianca  # explícito e opcional; R1 é o padrão
         self.rng = random.Random(semente)
         self.exp = {'versao': 'MMC-28.1', 'bracos': {m: [{'config': c, 'n': 0, 'soma': 0.0} for c in cs] for m, cs in BRACOS.items()},
                     'biblioteca': {'mfo': [], 'mre': [], 'mrc': []}, 'previsoes': [], 'historico': [],
@@ -227,6 +228,10 @@ class Metacognicao:
         preaceita = conf >= LIMIAR_CONFIANCA and v >= .9 and not conflitos
         if motor=='mre':
             preaceita = preaceita and all(len({r for _,r in ds}) == 2 for ds in (treino,selecao))
+        motriz_rel = None
+        if self.motriz_confianca is not None:
+            permitido,motriz_rel=self.motriz_confianca.avaliar(journal,motor,origem_id,dados_id,bruto)
+            preaceita=bool(preaceita and permitido)
         try:
             acc = nota(item,prova)
         except (ValueError,TypeError,KeyError,OverflowError):
@@ -245,6 +250,7 @@ class Metacognicao:
             confianca_bruta=round(bruto,3),metodo_calibracao=metodo,
             grupos_calibracao=n_cal,preaceitou=bool(preaceita),confirmou_prova=bool(confirma),
             limiar_confianca=LIMIAR_CONFIANCA)
+        if motriz_rel is not None: extra['motriz_confianca']=motriz_rel
         if not aceita:
             motivo = 'confianca/qualidade_pre_prova_insuficiente' if not preaceita else 'prova_externa_nao_confirmou'
             return concluir(None,'nao_sei',motivo=motivo,**extra)
