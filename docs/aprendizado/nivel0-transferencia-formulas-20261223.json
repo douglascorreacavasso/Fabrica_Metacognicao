@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "project": "Fabrica_Metacognicao",
+  "date": "2026-12-23",
+  "baseCommit": "ce541563d27448c753708b17f0fa889d07ae490e",
+  "state": "candidata",
+  "source": {
+    "repository": "FABRICA_DE_FORMULAS",
+    "commit": "4f2e3ee768d7a4a01d87fa3456dcbf25fafff5f1",
+    "engineBlob": "2e489d39592aa8963d2493abc5d04e5d4c0c9892"
+  },
+  "techLearning": [
+    {
+      "id": "quarantine-before-promotion",
+      "finding": "Legacy Meta library accepts active formulas in resolver, so candidate imports must use separate registry; no automatic promotion."
+    },
+    {
+      "id": "frozen-donor-evidence",
+      "finding": "Freeze the donor expression and convert to exact MFO AST; require audited pin, domain, units, context, tolerances, independent holdout metrics before quarantine."
+    },
+    {
+      "id": "local-independent-proof",
+      "finding": "Validate frozen hypothesis on fresh, within-domain, sufficiently diverse local measurements, not on donor samples; abstain on disagreement, uncertainty or reuse."
+    },
+    {
+      "id": "beam-transfer",
+      "finding": "Empirical cubic beam law from donor improves access to a useful formula without increasing trust or altering the library; independent receiver simulation supports review.",
+      "formula": {
+        "family": "cúbica",
+        "coefficients": {
+          "constant": 0.008614885892195423,
+          "cubic": 0.000013367320164834707
+        },
+        "domain": [
+          24,
+          72
+        ],
+        "units": {
+          "x": "mm",
+          "y": "mm"
+        },
+        "scope": "simulated ESFORCO cantilever, fixed cross-section and load"
+      },
+      "evidence": {
+        "donor": {
+          "trainDistinct": 7,
+          "selectionDistinct": 3,
+          "holdoutDistinct": 3,
+          "holdoutCorrect": 3,
+          "holdoutMAE": 0.0002574047174473774
+        },
+        "receiverBaseline": {
+          "state": "nao_sei",
+          "selectionAccuracy": 0,
+          "holdoutAccuracy": 0,
+          "confidence": 0.029
+        },
+        "freshPositive": {
+          "n": 12,
+          "correct": 12,
+          "mae": 0.0003038169733824957,
+          "interval": [
+            26,
+            70
+          ],
+          "state": "apta_para_revisao"
+        },
+        "negative": {
+          "n": 12,
+          "correct": 0,
+          "mae": 1.8541866333260364,
+          "state": "nao_sei"
+        },
+        "repeat": "nao_sei",
+        "activeLibraryChanged": false,
+        "promoted": false
+      }
+    }
+  ],
+  "qa": {
+    "passed": 20,
+    "failed": 0,
+    "realMetaObject": true,
+    "simulatedMeasurements": true,
+    "nativeGui": false,
+    "physicalExperiment": false
+  },
+  "privacy": "Only code and aggregate technical learning; no raw datasets, local fingerprints, user paths, archive or Nerael contents."
+}
