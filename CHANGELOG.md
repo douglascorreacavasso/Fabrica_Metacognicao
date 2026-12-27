@@ -1,3 +1,8 @@
+# 27/12/2026 • Candidato Windows / Windows candidate
+
+- Cantos superiores arredondados na janela principal. [Verificação e limites](documentos/HOMOLOGACAO.md).
+- Rounded upper corners on the main window. [Test scope](documentos/HOMOLOGACAO.md).
+
 # MMC 31.3.3 — recuperação transacional e verificação de distribuição
 
 - Fallback OpenCV completo em ambiente isolado; journal e lock do sistema operacional.
