@@ -2,6 +2,7 @@
 import json, queue, threading, sys, tempfile, tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 from pathlib import Path
+from creative_panel import open_panel
 from fabrica import run, Memory
 import cognicao31 as c31
 import tutorial
@@ -117,6 +118,7 @@ class App(tk.Tk):
         self.label(controls,'FONTES E EXECUÇÃO  ·  EXPORTAÇÃO',9,MUTED,PANEL,True).grid(row=0,column=0,columnspan=3,sticky='w',padx=10,pady=(6,0))
         for i,(label,cmd) in enumerate([('Adicionar arquivos',self.files),('Adicionar pasta',self.folder),('Limpar seleção',self.clear),('Analisar',self.start),('Exportar relatório',self.save),('Exportar memória',self.export)]):
             b=self.button(controls,label,cmd,i==3);b.grid(row=1+i//3,column=i%3,sticky='ew',padx=6,pady=4);controls.columnconfigure(i%3,weight=1,uniform='commands');self.buttons.append(b)
+        self.cain_btn=self.button(controls,"Explorar estratégias com CAIN",lambda:open_panel(self,"metacognicao"));self.cain_btn.grid(row=3,column=0,columnspan=3,sticky="ew",padx=6,pady=4);self.buttons.append(self.cain_btn)
         self.nb=ttk.Notebook(p);self.nb.pack(fill='both',expand=True,pady=10);f=ttk.Frame(self.nb);self.nb.add(f,text='Fontes');self.label(f,'Arquivos e pastas a processar',11,INK,PANEL,True).pack(anchor='w',padx=12,pady=(10,2));self.label(f,'Adicione fontes usando os comandos acima e clique em Analisar.',10,MUTED,PANEL).pack(anchor='w',padx=12,pady=(0,5));scroll=ttk.Scrollbar(f);scroll.pack(side='right',fill='y');self.list=tk.Listbox(f,bg=CARD,fg=INK,selectbackground='#73559b',yscrollcommand=scroll.set,relief='flat',highlightthickness=0,font=('Segoe UI',10),activestyle='none');self.list.pack(fill='both',expand=True,padx=8,pady=8);scroll.configure(command=self.list.yview)
         f=ttk.Frame(self.nb);self.diagnosis_tab=f;self.nb.add(f,text='Diagnóstico');self.tree=ttk.Treeview(f,columns=('modal','estado','bytes'),show='tree headings');
         for k,title,w in [('#0','Fonte',205),('modal','Modalidade',95),('estado','Estado',115),('bytes','Bytes',75)]:self.tree.heading(k,text=title);self.tree.column(k,width=w,minwidth=50)

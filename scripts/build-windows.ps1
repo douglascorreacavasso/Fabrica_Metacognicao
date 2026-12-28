@@ -1,4 +1,4 @@
-﻿param([switch]$OfferInno, [switch]$CI)
+param([switch]$OfferInno, [switch]$CI)
 . (Join-Path $PSScriptRoot 'windows-common.ps1')
 New-Item -ItemType Directory -Force logs | Out-Null
 Start-Transcript -Path (Join-Path $Root 'logs\build-windows.log') -Force | Out-Null
@@ -50,7 +50,8 @@ try {
     $python = New-MmcEnvironment (Join-Path $Root '.venv-build') -Build
     & $python -m unittest discover -s app -v
     Assert-Exit 'Unit tests'
-    & $python -m PyInstaller --noconfirm --clean --windowed --name MMC --paths app --icon assets/mmc.ico --add-data 'assets;assets' --version-file packaging/windows-version.txt --collect-all soundfile --collect-all _soundfile_data --collect-all cv2 --hidden-import PIL._tkinter_finder --hidden-import PIL._imagingtk app/launcher.py
+    if (!(Get-Command node.exe -ErrorAction SilentlyContinue)) { throw 'Node.js local necessário ao modo criativo CAIN' }
+    & $python -m PyInstaller --noconfirm --clean --windowed --add-data 'app/bridge.cjs;.' --add-data 'app/vendor;vendor' --name MMC --paths app --icon assets/mmc.ico --add-data 'assets;assets' --version-file packaging/windows-version.txt --collect-all soundfile --collect-all _soundfile_data --collect-all cv2 --hidden-import PIL._tkinter_finder --hidden-import PIL._imagingtk app/launcher.py
     Assert-Exit 'PyInstaller'
     Test-MmcExe (Join-Path $Root 'dist\MMC\MMC.exe') (Join-Path $stage 'smoke-windows.json')
     # Local build: isolated identity and shortcuts, never touch real MMC installation.
