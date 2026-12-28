@@ -66,6 +66,9 @@ def smoke(report):
 
 
 def main():
+    if len(sys.argv)==3 and sys.argv[1]=="--cain-self-test":
+        from creative_qa import run as cain_qa
+        raise SystemExit(cain_qa("metacognicao",sys.argv[2]))
     multiprocessing.freeze_support()
     parser = argparse.ArgumentParser()
     group=parser.add_mutually_exclusive_group()
