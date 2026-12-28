@@ -1,0 +1,23 @@
+{
+  "installer_exit": 0,
+  "head": "d9e93450c03d2a2b0203c60d160290af79a73859",
+  "schema": "mmc-r24-final-deployment/1",
+  "native_interface": true,
+  "status": "installed_and_verified",
+  "installed_files_exact": 1196,
+  "ci_run": 52326282484,
+  "r24_positive": "structural_candidate",
+  "real_profile_opened": false,
+  "native_installed_checks": 47,
+  "r24_negative": "abstention",
+  "artifact": 18062314029,
+  "version": "31.3.4",
+  "shortcuts_target_preserved": 2,
+  "running_after_qa": 0,
+  "app_id": "{EB7B7F66-DBD4-4938-B9ED-0A2CA577F71D}_is1",
+  "scope": "isolated profile and synthetic QA, same AppId, no real data migration or training",
+  "technical_backup_count": 1092,
+  "r24_neural": "cold_start_no_training",
+  "native_scenarios": 9,
+  "r24_neural_restored": true
+}

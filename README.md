@@ -71,4 +71,4 @@ Leia [relatório MMC 31.3](docs/relatorios/mmc313/RELATORIO.md) e [publicação 
 [Protocolo completo](docs/PROTOCOLO_INSTALACAO.md) · [Relatório 31.3.3](docs/relatorios/mmc3133/RELATORIO.md). A publicação permanece bloqueada por padrão.
 
 
-[Bancada CAIN R24 e evidencias](documentos/CAIN-R24-METHODS.md). A versao 31.3.3 permanece instalada e preservada.
+[Bancada CAIN R24 e evidencias](documentos/CAIN-R24-METHODS.md). A versao 31.3.4 foi instalada neste PC com prova de QA; a 31.3.3 permanece em backup tecnico. A distribuicao publica continua candidata.
