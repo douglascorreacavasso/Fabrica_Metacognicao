@@ -20,9 +20,12 @@ def open_panel(parent,factory,base=None):
     inp=tk.Text(frame,height=10,wrap="none",undo=True);inp.pack(fill="both",expand=True)
     def fill():
         inp.delete("1.0","end");inp.insert("1.0",json.dumps(example(factory),ensure_ascii=False,indent=2))
+    def fill_method_lab():
+        inp.delete("1.0","end");inp.insert("1.0",json.dumps({"method_plan_lab":{"seed":17,"mode":"complement"}},indent=2))
     status=tk.StringVar(value="Informe o projeto e dados; o exemplo é apenas um teste sintético.")
     line=ttk.Frame(frame);line.pack(fill="x",pady=8)
     ttk.Button(line,text="Exemplo sintético",command=fill).pack(side="left")
+    if factory=="metacognicao":ttk.Button(line,text="Bancada R24 sintetica",command=fill_method_lab).pack(side="left")
     output=tk.Text(frame,height=12,wrap="word",state="disabled");output.pack(fill="both",expand=True)
     ttk.Label(frame,textvariable=status,wraplength=700).pack(anchor="w",pady=4)
     results=queue.Queue()

@@ -62,10 +62,18 @@ def smoke(report):
         ui.nav['lab'].invoke(); assert ui.progress['value'] == 3
         ui.back.invoke(); ui.clear(); assert ui.source_count.get() == '0'
         ui.close()
-    Path(report).write_text(json.dumps({'ok': True, 'cenarios': len(cases), 'verificacoes': sum(len(r['verificacoes']) for r in cases.values()), 'interface': True, 'navegacao_e_preservacao': True, 'platform': sys.platform, 'machine':platform.machine(), 'version':'31.3.3', 'numpy': numpy.__version__, 'opencv': cv2.__version__, 'soundfile': soundfile.__version__}), encoding='utf-8')
+    Path(report).write_text(json.dumps({'ok': True, 'cenarios': len(cases), 'verificacoes': sum(len(r['verificacoes']) for r in cases.values()), 'interface': True, 'navegacao_e_preservacao': True, 'platform': sys.platform, 'machine':platform.machine(), 'version':'31.3.4', 'numpy': numpy.__version__, 'opencv': cv2.__version__, 'soundfile': soundfile.__version__}), encoding='utf-8')
 
 
 def main():
+    if len(sys.argv)==3 and sys.argv[1]=="--cain-r24-method-self-test":
+        from creative_core import execute
+        with tempfile.TemporaryDirectory() as d:
+            a=execute("metacognicao","synthetic-qa",{"method_plan_lab":{"seed":17,"mode":"complement"}},Path(d))
+            b=execute("metacognicao","synthetic-qa",{"method_plan_lab":{"seed":403,"mode":"overlap"}},Path(d))
+            assert a["status"]=="structural_candidate" and b["status"]=="abstention"
+            with Path(sys.argv[2]).open("x",encoding="utf8") as f:json.dump({"positive":a,"negative":b},f)
+        return
     if len(sys.argv)==3 and sys.argv[1]=="--cain-self-test":
         from creative_qa import run as cain_qa
         raise SystemExit(cain_qa("metacognicao",sys.argv[2]))

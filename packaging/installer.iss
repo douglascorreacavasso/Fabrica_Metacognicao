@@ -1,5 +1,5 @@
-﻿#define AppName "Fábrica de Metacognição"
-#define AppVersion "31.3.3"
+#define AppName "Fábrica de Metacognição"
+#define AppVersion "31.3.4"
 [Setup]
 #ifdef MMCTestInstall
 AppId=MMC-Isolated-Build-Test
