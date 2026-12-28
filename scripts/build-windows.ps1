@@ -27,6 +27,11 @@ function Test-MmcExe([string]$Exe,[string]$Report) {
     Invoke-Checked $Exe @('--self-test', ('"' + $Report + '"')) 180000 'Executable self-test'
     & $python (Join-Path $Root 'app\runtime_policy.py') --smoke $Report
     Assert-Exit 'Validate self-test report'
+    $methodReport=$Report+'.cain-r24.json'
+    if(Test-Path -LiteralPath $methodReport){Remove-Item -LiteralPath $methodReport}
+    Invoke-Checked $Exe @('--cain-r24-method-self-test',('"' + $methodReport + '"')) 60000 'Frozen CAIN R24 synthetic method test'
+    $method=Get-Content -LiteralPath $methodReport -Raw | ConvertFrom-Json
+    if($method.positive.status -ne 'structural_candidate' -or $method.negative.status -ne 'abstention' -or -not $method.negative.profile.restored){throw 'CAIN R24 frozen proof failed'}
     $data = Get-Content -LiteralPath $Report -Raw | ConvertFrom-Json
     if ($data.version -ne (Get-Content -LiteralPath (Join-Path $Root 'VERSION') -Raw).Trim()) { throw 'Wrong application version' }
 }
