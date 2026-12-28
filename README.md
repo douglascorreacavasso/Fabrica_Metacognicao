@@ -1,4 +1,4 @@
-# Fábrica de Metacognição — MMC 31.3.3
+# Fábrica de Metacognição — MMC 31.3.4 (candidata)
 
 ![Identidade MMC](assets/logo.png)
 
@@ -69,3 +69,6 @@ Leia [relatório MMC 31.3](docs/relatorios/mmc313/RELATORIO.md) e [publicação 
 ### Protocolo de recuperação
 
 [Protocolo completo](docs/PROTOCOLO_INSTALACAO.md) · [Relatório 31.3.3](docs/relatorios/mmc3133/RELATORIO.md). A publicação permanece bloqueada por padrão.
+
+
+[Bancada CAIN R24 e evidencias](documentos/CAIN-R24-METHODS.md). A versao 31.3.3 permanece instalada e preservada.
