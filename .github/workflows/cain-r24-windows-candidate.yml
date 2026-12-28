@@ -1,0 +1,29 @@
+name: MMC R24 Windows package candidate
+on:
+  push:
+    branches: [candidate/cain-r24-methods]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build, install into disposable CI, test and uninstall
+        shell: powershell
+        run: ./scripts/build-windows.ps1 -CI -OfferInno
+      - name: Candidate artifacts only — no publication
+        uses: actions/upload-artifact@v4
+        with:
+          name: MMC-R24-Windows-candidate
+          path: release/*
+          if-no-files-found: error

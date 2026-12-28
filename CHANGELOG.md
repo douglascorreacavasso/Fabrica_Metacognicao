@@ -1,3 +1,8 @@
+# MMC 31.3.4 - candidato CAIN R24
+
+- Bancada sintetica opcional de metodos, recibos e grafo/MLP cold-start isolados.
+- Sem promocao, sem substituicao de 31.3.3 instalado.
+
 # MMC 31.3.3 — recuperação transacional e verificação de distribuição
 
 - Fallback OpenCV completo em ambiente isolado; journal e lock do sistema operacional.

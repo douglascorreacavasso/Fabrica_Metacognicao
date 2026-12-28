@@ -144,6 +144,15 @@ def arithmetic_baseline(values,target):
 def execute(factory,project,data,base):
     if factory not in ('regras','receitas','formulas','metacognicao'):raise ValueError('Fábrica desconhecida')
     if not isinstance(data,dict) or len(json.dumps(data,allow_nan=False).encode())>300000:raise ValueError('Dados inválidos ou acima do limite.')
+    if factory=='metacognicao' and 'method_plan_lab' in data:
+        if set(data)!={'method_plan_lab'} or not isinstance(data['method_plan_lab'],dict) or set(data['method_plan_lab'])!={'seed','mode'}:raise ValueError('Synthetic method lab requires only seed and mode')
+        if not isinstance(project,str) or not 1<=len(project.strip())<=100:raise ValueError('Project required')
+        if not LOCK.acquire(blocking=False):raise RuntimeError('Exploration already running')
+        try:
+            from cain_method_lab import benchmark
+            folder=Path(base)/'cain_r24_method_lab'/digest(project.strip());folder.mkdir(parents=True,exist_ok=True)
+            return benchmark(data['method_plan_lab']['seed'],data['method_plan_lab']['mode'],folder/'cain-r24-methods.sqlite')
+        finally:LOCK.release()
     if not LOCK.acquire(blocking=False):raise RuntimeError('Uma exploração já está em andamento.')
     client=None;started=time.monotonic()
     try:

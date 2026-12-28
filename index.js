@@ -1,7 +1,7 @@
 /* Desktop release selection: no silent architecture guesses for ambiguous Macs. */
 (function(root){
 'use strict';
-const VERSION='31.3.3';
+const VERSION='31.3.4';
 const files={win64:'MMC-Setup-x64.exe',linux64:'MMC-Linux-x64.deb',macarm:'MMC-macOS-arm64.pkg',macintel:'MMC-macOS-x64.pkg'};
 const labels={win64:'Windows 10/11 · x64',linux64:'Ubuntu/Debian compatível · x64',macarm:'macOS · Apple Silicon',macintel:'macOS · Intel'};
 function detect(ua='',platform='',hint={},touch=0){
