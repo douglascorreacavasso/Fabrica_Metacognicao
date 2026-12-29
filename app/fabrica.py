@@ -8,6 +8,7 @@ import numpy as np
 import cognicao_dados as cog
 import evolucao as evo
 import cognicao31 as c31
+from uso_do_grafo import UsoDoGrafo
 MAX_BYTES=256*1024*1024
 MAX_TEXT=2*1024*1024
 VERSION='31.0'
@@ -171,8 +172,12 @@ def run(paths,db):
         result['preferencias_metodologicas']={k:cog.recommend(mem.db,k) for k in result['modalidades']}
         result['metacognicao_v30']=evo.process(mem.db,rows)
         result['metacognicao_v31']=c31.process(mem.db,rows)
+        # Grafo de uso em arquivo próprio, ao lado da memória; a memória existente não muda.
+        uso=uso_da_memoria(db)
+        for r in rows: uso.passo('ler:'+r['modalidade'],r['estado']=='observado',origem='fonte',destino=r['estado'])
         return result
     finally: mem.close()
+def uso_da_memoria(db): return UsoDoGrafo(Path(db).with_name('grafo-aprendizado.sqlite'),'Fábrica de Metacognição')
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('fontes',nargs='*');ap.add_argument('--db',default='memoria_mmc29.sqlite');ap.add_argument('--saida',default='relatorio_mmc29.json');ap.add_argument('--exportar',action='store_true');ap.add_argument('--feedback',nargs=3,metavar=('MODALIDADE','METODO','UTIL_0_OU_1'));ap.add_argument('--nota',default='');ap.add_argument('--buscar');ap.add_argument('--entidade');ap.add_argument('--pagina-evidencias',action='store_true');ap.add_argument('--apos',default='');a=ap.parse_args()
     if a.buscar is not None or a.entidade is not None or a.pagina_evidencias:
